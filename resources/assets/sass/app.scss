@@ -1,0 +1,561 @@
+
+// Variables
+@import "variables";
+
+// Bootstrap
+
+// Header
+header {
+	background: $lightBlue;
+	padding: 30px 0px;
+	border-bottom: 1px solid $gray1;
+
+	* {
+		margin: 0;
+	}
+}
+
+:root { 
+    font-size: 16px;
+
+    @media only screen and (max-width: 600px) {
+		font-size: 14px;
+    }
+}
+
+* {
+	box-sizing: border-box;
+	outline: none;
+}
+
+html {
+	height: 100%;
+}
+
+hr {
+	border: none;
+	height: 1px;
+	background: $gray1;
+	margin: 20px 0px;
+}
+
+body {
+	font-family: 'Roboto', sans-serif !important;
+	background: #FFF;
+	min-height: 100%;
+	position: relative;
+	margin: 0;
+	padding-bottom: 12rem;
+}
+
+h1,h2,h3,h4,h5,h6,p {
+	color: $text1;
+}
+
+h1 {
+	font-size: 2.441em
+}
+h2 {
+	font-size: 1.953em
+}
+h3 {
+	font-size: 1.563em
+}
+h4 {
+	font-size: 1.25em
+}
+h5 {
+	font-size: 1em
+}
+h6 {
+	font-size: 0.8em
+}
+
+p,label {
+	font-size: 1rem;
+}
+
+.alert-danger {
+	color: $danger;
+	background: rgba($danger, 0.2);
+	border-color: $danger;
+}
+
+nav {
+	background: $primary;
+	overflow: hidden;
+
+	ul {
+		list-style: none;
+		padding: 0px;
+		margin: 0px;
+
+		.mobile-nav {
+			display: none;
+			width: 100%;
+			overflow: hidden;
+			border-top: 1px solid $gray1;
+
+			li {
+				width: 100%;
+
+				&:last-child {
+					border: none;
+				}
+
+				a {
+					padding: 12px 16px;	
+				}
+			}
+		}
+
+		li {
+			float: left;
+
+			.icon {
+				color: #FFF;
+				display: block;
+				padding: 10px;
+				height: 50px;
+				width: 50px;
+			}
+
+			.user-icon {
+				vertical-align: top;
+				color: #FFF;
+				margin-left: 5px;
+			}
+
+			a {
+				display: block;
+				padding: 12px 16px;
+				color: $text4;
+				font-size: 18px;
+
+				&:hover {
+					text-decoration: none;
+					color: $text4;
+				}
+			}
+		}
+
+		.nav-right {
+			float: right;
+		}
+	}
+}
+
+.title {
+	margin-bottom: 30px;
+}
+
+.sub-title {
+	color: rgba(0,0,0,0.6);
+}
+
+.page {
+	margin-top: 50px;
+}
+
+a:hover {
+	text-decoration: none;
+}
+
+.answer-correct {
+	background: rgba($success, 0.08);
+}
+
+.answer-wrong {
+	background: rgba($danger, 0.08);
+}
+
+
+// Cards
+.card {
+	border-radius: 6px;
+	width: 100%;
+	border: none;
+	margin-bottom: 30px;
+	border: 2px solid $gray1;
+	//background: $gray2;
+
+	.card-section {
+		border-bottom: 1px solid $gray1;
+
+		&:last-child {
+			border: none;
+		}
+	}
+
+	.card-open-trigger {
+		cursor: pointer;
+	}
+
+	.card-open {
+		display: none;
+	}
+
+	.card-content {
+		padding: 20px;
+	}
+
+	.card-content-small {
+		padding: 10px;
+	}
+
+	.card-title {
+		font-size: 1.25em;
+		margin: 0px;
+		padding-bottom: 10px;
+	}
+
+	.card-title-small {
+		font-size: 24px;
+		margin: 0px;
+	}
+
+	.card-small-info {
+		color: rgba($text4, 1);
+		font-size: 1rem;
+		margin: 0px;
+	}
+}
+
+.card-slim {
+	border-width: 1px;
+}
+
+.card-clickable {
+	cursor: pointer;
+	transition: all .3s;
+
+	// &:hover {
+	//     transform: translateY(-3px);
+	//     box-shadow: 0 15px 33px rgba(0,0,0,.11);
+	// }
+}
+
+.card-primary {
+	background: #1E73BE;
+	background: $gradient;
+	border: none;
+
+	.card-title {
+		color: $text4;
+	}
+}
+
+
+// Buttons
+.btn {
+	position: relative;
+	border-radius: 4px;
+	padding: 8px 20px;
+	font-size: 18px;
+	color: $alt;
+	background: $gray1;	
+	border: 2px solid rgba(0,0,0,0);
+	text-transform: uppercase;
+
+	&:hover {
+		background: darken($gray1, 10);
+	}
+
+	&:disabled {
+		background: rgba(#000, 0.06);
+		color: $text2;
+		border-color: rgba(0,0,0,0);
+
+		&:hover {
+			background: rgba(#000, 0.06);
+			color: $text2;
+		}
+	}
+
+	&:hover {
+		box-shadow: none !important;
+	}
+}
+
+.btn-primary {
+	background: $primary;
+	color: $text4;
+
+	&:hover {
+		background: darken($primary, 10);
+		border-color: darken($primary, 10);
+	}
+}
+
+.btn-link {
+	color: $primary;
+}
+
+.btn-gradient {
+	background: $primary;
+	background: $gradient;
+	color: $text4;
+	border: none;
+	padding: 10px 22px;
+
+	&:hover {
+		background: darken($primary, 10);
+		background: $gradient;
+		border: none;
+		color: $text4;
+	}
+
+	&:focus {
+		background: darken($primary, 10);
+		background: $gradient;
+		border: none;
+		color: $text4;
+	}
+}
+
+.btn-alt {
+	background: rgba(0,0,0,0);
+	color: $text1;
+	border-color: $alt;
+
+	&:hover {
+		background: $alt;
+		color: $text4;
+	}
+}
+
+.btn-danger {
+	background: $danger;
+	border-color: $danger;
+	color: $text4;
+
+	&:hover {
+		background: darken($danger, 10);
+		border-color: darken($danger, 10);
+	}
+}
+
+.danger-area {
+	border: 2px solid $danger;
+}
+
+.info-table {
+	width: 100%;
+	list-style: none;
+	padding: 0px;
+	margin: 0px;
+
+	li {
+		width: 100%;
+		border-bottom: 1px solid rgba(0,0,0,0.1);
+
+		&:last-child {
+			border-bottom: none
+		}
+
+		p {
+			display: block;
+			padding: 10px 0px;
+			font-size: 18px;
+			margin: 0px;
+
+		}
+	}
+}
+
+.form-control {
+	&:focus {
+		border-color: $primary;
+		box-shadow: none;
+	}
+	border-radius: 4px;
+}
+
+.panel-list {
+	width: 100%;
+	background: #fdfdfd;
+	list-style: none;
+	padding: 0px;
+	margin: 0px;
+	border-right: 2px solid rgba(0,0,0,0.1);
+	height: 100%;
+
+	li {
+		
+		border-bottom: 1px solid rgba(0,0,0,0.1);
+		&:last-child {
+			border-bottom: none;
+		}
+
+		a {
+			display: block;
+			padding: 10px 0px;
+			font-size: 20px;
+			color: $primary;
+
+			&:hover {
+				text-decoration: none;
+				color: $alt;
+			}
+		}
+	}
+}
+
+.result {
+	position: relative;
+	border: none;
+
+	.progress {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		height: 10px;
+		border-radius: 0px;
+		border-bottom-left-radius: 5px;
+		border-bottom-right-radius: 5px;
+		background: $danger;//$gray1;
+
+		.bar {
+			height: 10px;
+			float: left;
+			background: $success;
+		}
+
+		.incorrect {
+			background: $danger;
+		}
+	}
+}
+
+// Quiz
+.quiz-header {
+    color: $text2;
+    margin: 10px 0px;
+}
+
+.question-text {
+    margin-bottom: 20px;
+
+    -moz-user-select: -moz-none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.question {
+    display: block;
+    margin: 0px;
+    line-height: normal;
+    padding: 20px;
+    cursor: pointer;
+
+    -moz-user-select: -moz-none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+
+    &:hover {
+        background: $gray2;
+    }
+}
+
+.result-question:hover {
+	background: #FFF;
+}
+
+.result-wrong {
+	background: $gray2;
+	color: $danger;
+	font-weight: bold;
+
+	&:hover {
+		background: $gray2;
+	}
+}
+
+.image {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+
+	img {
+		width: 100%;
+	}
+}
+
+.explanation {
+	-moz-user-select: -moz-none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.result-right {
+	background: $success;
+	color: $text4;
+	font-weight: bold;
+
+	&:hover {
+		background: $success;
+	}
+}
+
+.card-question {
+    transition: all .3s;
+    box-shadow: none;
+    background: transparent;
+    border-bottom: 1px solid $gray1;
+    overflow: hidden;
+
+    &:first-child {
+        border-top-left-radius: 4px;
+        border-top-right-radius: 4px;
+    }
+
+    &:last-child {
+        border: none;
+        border-bottom-left-radius: 4px;
+        border-bottom-right-radius: 4px;
+    }
+}
+
+.question-input {
+    display: none;
+
+    &:checked + .question {
+        background: $gray2;
+        color: $primary;
+    }
+}
+
+// Footer
+footer {
+	border-top: 1px solid rgba(0,0,0,0.1);
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	padding: 1rem;
+	background-color: #efefef;
+	text-align: center;
+
+	.footer-link {
+		float: right;
+		line-height: 37px;
+		vertical-align: middle;
+		display: inline-block;
+		margin: 0px 15px;
+		a {
+			color: $text2;	
+		}
+		
+	}
+
+	.footer-name {
+		margin: 0px;
+	}
+}
