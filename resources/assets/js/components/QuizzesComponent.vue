@@ -57,7 +57,7 @@
         },
         methods: {
             getQuizzes() {
-                axios.get('http://127.0.0.1:8000/teori/get')
+                axios.get('/teori/get')
                 .then( (response) => {
                     if(!response.data.length) {
                         this.loading = false;
