@@ -11,7 +11,7 @@
             <div class="col-lg-3 col-md-4 col-sm-6 col-6" v-for="(language, i) in languages">
                 <div v-on:click="selectLanguage(i)" class="language" v-bind:class="{ active: language.active }">
                     <div class="image">
-                        <img :src="'http://127.0.0.1:8000/images/' + language.image" :alt="language.language">
+                        <img :src="'/images/' + language.image" :alt="language.language">
                     </div>
                 </div>
             </div>
