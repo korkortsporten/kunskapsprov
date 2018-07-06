@@ -154,6 +154,7 @@ nav {
 }
 
 .page {
+	position: relative;
 	margin-top: 50px;
 }
 
@@ -257,6 +258,20 @@ a:hover {
 	border: 2px solid rgba(0,0,0,0);
 	text-transform: uppercase;
 
+	.btn-icon {
+		vertical-align: top;
+		margin-top: 1px;
+		stroke: $text2;
+	}
+
+	.btn-icon-right {
+		margin-left: 5px;
+	}
+
+	.btn-icon-left {
+		margin-right: 5px;
+	}
+
 	&:hover {
 		background: darken($gray1, 10);
 	}
@@ -269,6 +284,9 @@ a:hover {
 		&:hover {
 			background: rgba(#000, 0.06);
 			color: $text2;
+			.btn-icon {
+				stroke: $text2;
+			}
 		}
 	}
 
@@ -280,6 +298,10 @@ a:hover {
 .btn-primary {
 	background: $primary;
 	color: $text4;
+
+	.btn-icon {
+		stroke: $text4;
+	}
 
 	&:hover {
 		background: darken($primary, 10);
@@ -298,11 +320,19 @@ a:hover {
 	border: none;
 	padding: 10px 22px;
 
+	.btn-icon {
+		stroke: $text4;
+	}
+
 	&:hover {
 		background: darken($primary, 10);
 		background: $gradient;
 		border: none;
 		color: $text4;
+
+		.btn-icon {
+			stroke: $text4;
+		}
 	}
 
 	&:focus {
@@ -310,6 +340,10 @@ a:hover {
 		background: $gradient;
 		border: none;
 		color: $text4;
+
+		.btn-icon {
+			stroke: $text4;
+		}
 	}
 }
 
@@ -318,9 +352,17 @@ a:hover {
 	color: $text1;
 	border-color: $alt;
 
+	.btn-icon {
+		stroke: $text1;
+	}
+
 	&:hover {
 		background: $alt;
 		color: $text4;
+
+		.btn-icon {
+			stroke: $text4;
+		}
 	}
 }
 
@@ -328,6 +370,10 @@ a:hover {
 	background: $danger;
 	border-color: $danger;
 	color: $text4;
+
+	.btn-icon {
+		stroke: $text4;
+	}
 
 	&:hover {
 		background: darken($danger, 10);

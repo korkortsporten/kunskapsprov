@@ -25,7 +25,7 @@
                 <h3 id="teoritester">Teoritester</h3>
                 <hr>
             </div>
-            <div v-for="quiz in showQuizzes()" class="col-lg-4 col-md-6">
+            <div v-if="quiz.question_count" v-for="quiz in showQuizzes()" class="col-lg-4 col-md-6">
                 <a :href="'/teori/'+quiz.slug">
                     <div class="card card-primary card-clickable">
                         <div class="card-content">
