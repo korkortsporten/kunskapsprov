@@ -39,13 +39,13 @@ class QuizController extends Controller
 
         $quiz = Quiz::where('slug', $slug)->with('questions.options')->first();
 
-        $quizResult = new QuizResult;
-        $quizResult->user_id = Auth::user()->id;
-        $quizResult->quiz_id = $quiz->id;
-        $quizResult->time = $quiz->time;
-        $quizResult->save();
+        // $quizResult = new QuizResult;
+        // $quizResult->user_id = Auth::user()->id;
+        // $quizResult->quiz_id = $quiz->id;
+        // $quizResult->time = $quiz->time;
+        // $quizResult->save();
 
-        return response(['quiz' => $quiz, 'language' => $language, 'quizResultId' => $quizResult->id], 200);
+        return response(['quiz' => $quiz, 'language' => $language/*, 'quizResultId' => $quizResult->id*/], 200);
         
 
         // Old
@@ -72,7 +72,7 @@ class QuizController extends Controller
         // Store Answer
         $answer = new Answer;
         $answer->quiz_result_id = $request->resultId;
-        $answer->question_id = $reuqest->questionId
+        $answer->question_id = $reuqest->questionId;
         $answer->option_id = $request->optionId;
         $answer->save();
         
