@@ -8,12 +8,13 @@ Auth::routes();
 
 Route::get('/', 'HomeController@index')->name('index');
 
-Route::middleware('auth')->prefix('teori')->group(function () {
+Route::middleware('auth')->prefix('teoritester')->group(function () {
     Route::get('/', 'QuizController@index')->name('quiz.index');
     Route::get('/get', 'QuizController@getQuizzes');
     Route::post('/start-quiz', 'QuizController@start');
-    Route::get('/{slug}', 'QuizController@show')->name('quiz.show');
+    Route::get('/{slug}/{id?}', 'QuizController@show')->name('quiz.show');
     Route::post('/store', 'QuizController@store');
+    Route::post('/store-mark', 'QuizController@storeMark');
     Route::post('/done', 'QuizController@done');
 });
 
@@ -30,7 +31,7 @@ Route::middleware('auth')->prefix('konto')->group(function () {
 });
 
 Route::get('/home', function() {
-	return redirect('/teori');
+	return redirect('/teoritester');
 });
 
 

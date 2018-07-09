@@ -17,6 +17,7 @@ class ResultController extends Controller
     public function index()
     {
         //$quizResults = QuizResult::where('user_id', Auth::user()->id)->orderBy('updated_at', 'desc')->paginate(14);
+        //$quizResults = QuizResult::where('complete', 1)->where('user_id', Auth::user()->id)->orderBy('updated_at', 'desc')->paginate(14);
         $quizResults = QuizResult::where('complete', 1)->where('user_id', Auth::user()->id)->orderBy('updated_at', 'desc')->paginate(14);
         return view('result.index')->withResults($quizResults);
     }
@@ -50,7 +51,6 @@ class ResultController extends Controller
      */
     public function show($id)
     {
-        
         
         $result = QuizResult::where('id', $id)->where('user_id', Auth::user()->id)->first();
         if(!isset($result)) { abort(404); }

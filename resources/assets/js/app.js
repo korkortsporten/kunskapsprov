@@ -31,7 +31,6 @@ const app = new Vue({
 			}
     	},
         menu() {
-            console.log('menu');
             if( !this.menuToggle ) {
                 this.menuToggle = true;
                 document.getElementById('mobile-nav').style.display = 'block';

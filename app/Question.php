@@ -11,6 +11,15 @@ class Question extends Model
     	return $this->hasMany('App\Option');
     }
 
+    public function answer($id, $array)
+    {
+    	foreach($array as $i => $answer) {
+    		if ($id == $answer->question_id) {
+    			return $i;
+    		}
+    	}
+    }
+
     public function quiz()
     {
     	return $this->belongsTo('App\Quiz');

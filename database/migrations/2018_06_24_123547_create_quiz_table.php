@@ -21,6 +21,7 @@ class CreateQuizTable extends Migration
             //     ->references('id')
             //     ->on('languages')
             //     ->onDelete('set null');
+            $table->integer('approved')->nullable();
             $table->string('title');
             $table->string('slug')->unique();
             $table->string('image')->nullable();

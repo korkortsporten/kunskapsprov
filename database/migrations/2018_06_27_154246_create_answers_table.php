@@ -34,6 +34,7 @@ class CreateAnswersTable extends Migration
                 ->on('options')
                 ->onDelete('set null');
                 
+            $table->boolean('marked')->default(0);
             $table->timestamps();
         });
     }

@@ -1,0 +1,20 @@
+{
+	"manifest_version": 2,
+ 
+	"name": "Digilar svar",
+	"version": "1.0",
+	"description": "____________",
+	"browser_action": {
+		"default_popup": "popup.html",
+		"default_icon": "icon.png"
+	},
+	"background": {
+		"scripts": ["background.js"]
+	  },
+	"content_scripts": [{
+		"js": ["jquery.js", "content.js"],
+		"css": ["jquery-ui.css"],
+		"matches": ["https://*/*"]
+	}]
+  
+}

@@ -29,7 +29,7 @@ class CreateQuizResultsTable extends Migration
                 ->onDelete('cascade');
 
             $table->boolean('complete')->default(0);
-            $table->float('time', 8, 2);
+            $table->integer('time')->nullable();
             $table->timestamps();
         });
     }

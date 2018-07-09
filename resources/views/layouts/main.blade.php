@@ -49,12 +49,12 @@
                         <a href="{{ route('result.index') }}">Resultat</a>
                     </li>
                     <li class="nav-right">
-                        <a href="{{ route('account.index') }}">{{ Auth::user()->email }} <i class="user-icon" data-feather="user"></i>{{-- <i class="fas fa-user"></i> --}}</a>
+                        <a href="{{ route('account.index') }}">{{ Auth::user()->email }} <feather-user class="user-icon"></feather-user></a>
                     </li>
                 </ul>
                 <ul class="d-sm-block d-md-none">
                     <li v-on:click="menu()" class="nav-right">
-                        <i class="icon" data-feather="menu"></i>
+                        <feather-menu class="icon"></feather-menu>
                     </li>
                     <li>
                         <a href="/">Körkortsporten</a>
@@ -106,10 +106,10 @@
         </footer>
     </div>
 
-    <script src="https://unpkg.com/feather-icons"></script>
-    <script>
+    {{-- <script src="https://unpkg.com/feather-icons"></script> --}}
+    {{-- <script>
       feather.replace()
-    </script>
+    </script> --}}
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js" integrity="sha384-smHYKdLADwkXOn1EmN1qk/HfnUcbVRZyYmZ4qpPea6sjB/pTJ0euyQp0Mk8ck+5T" crossorigin="anonymous"></script>

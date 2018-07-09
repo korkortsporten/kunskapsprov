@@ -41,7 +41,8 @@ class QuizSeeder extends Seeder
 	            'slug' => 'test1',
 	            'title' => 'TÜRKCE EHLIYET SINAV SORULARI SEVIYE (A)',
 	            'image' => null,
-	            'time' => 60,
+	            'time' => 3600,
+	            'approved' => 50,
 	        ],
         ]);
         DB::table('questions')->insert([

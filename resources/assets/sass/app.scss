@@ -75,6 +75,20 @@ p,label {
 	font-size: 1rem;
 }
 
+.flag {
+	position: absolute;
+	top: 50%;
+	right: 20px;
+	transform: translateY(-50%);
+	height: 35px;
+	width: 35px;
+	padding: 4px;
+	border: 2px solid $warning;
+	border-radius: 50%;
+	color: $warning;
+	stroke: $warning;
+}
+
 .alert-danger {
 	color: $danger;
 	background: rgba($danger, 0.2);
@@ -114,16 +128,24 @@ nav {
 
 			.icon {
 				color: #FFF;
+				stroke: #FFF;
 				display: block;
 				padding: 10px;
 				height: 50px;
 				width: 50px;
+				cursor: pointer;
 			}
 
 			.user-icon {
 				vertical-align: top;
-				color: #FFF;
+				color: $text4;
+				stroke: $text4;
 				margin-left: 5px;
+
+				* {
+					color: $text4;
+					stroke: $text4;
+				}
 			}
 
 			a {
@@ -189,6 +211,7 @@ a:hover {
 	}
 
 	.card-open-trigger {
+		position: relative;
 		cursor: pointer;
 	}
 
@@ -460,7 +483,7 @@ a:hover {
 		border-radius: 0px;
 		border-bottom-left-radius: 5px;
 		border-bottom-right-radius: 5px;
-		background: $danger;//$gray1;
+		background: $gray1;
 
 		.bar {
 			height: 10px;

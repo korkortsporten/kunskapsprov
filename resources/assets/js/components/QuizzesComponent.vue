@@ -4,6 +4,21 @@
             <h1 class="col-sm-12 text-center">Hämtar teoritester...</h1>
         </div>
         <div v-if="!loading" class="row">
+            <div v-if="startedQuizzes.length" class="col-12">
+                <h3>Påbörjade teoritester</h3>
+                <hr>
+                <div class="row">
+                    <div v-for="startedQuiz in startedQuizzes" class="col-lg-4">
+                        <a :href="'/teoritester/'+startedQuiz.quiz.slug+'/'+startedQuiz.id">
+                            <div class="card card-primary card-clickable">
+                                <div class="card-content">
+                                    <p class="card-title"><b>{{ startedQuiz.quiz.title }}</b></p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
             <div class="col-12">
                 <h3>Välj språk</h3>
                 <hr>
@@ -26,8 +41,8 @@
                 <hr>
             </div>
             <div v-if="quiz.question_count" v-for="quiz in showQuizzes()" class="col-lg-4 col-md-6">
-                <a :href="'/teori/'+quiz.slug">
-                    <div class="card card-primary card-clickable">
+                <a>
+                    <div v-on:click="startQuiz(quiz)" class="card card-primary card-clickable">
                         <div class="card-content">
                             <p class="card-title"><b>{{ quiz.title }}</b></p>
                             <div class="row">
@@ -35,7 +50,7 @@
                                     <p class="card-small-info">{{ quiz.question_count.count }} Frågor</p>
                                 </div>
                                 <div class="col-6 text-right">
-                                    <p class="card-small-info">{{ quiz.time }} Minuter</p>
+                                    <p class="card-small-info">{{ (quiz.time / 60) }} Minuter</p>
                                 </div>
                             </div>
                         </div>
@@ -45,6 +60,27 @@
             <div class="col-lg-12" v-if="!showQuizzes().length">
                 <h4>Hittade inga teoritester på {{ selectedLanguage() }}</h4>
             </div>
+        </div>
+        <div class="modal fade" id="resumequiz" tabindex="-1" role="dialog" aria-labelledby="resumequiz" aria-hidden="true">
+           <div class="modal-dialog modal-dialog-centered" role="document">
+              <div class="modal-content">
+                 <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLongTitle">Återuppta teoritest</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
+                 </div>
+                 <div class="modal-body">
+                    Det finns redan ett påbörjatt <b>{{ resume.title }}</b> teoritest. Vill du öppna det teoritest eller starta ett nytt? <br>
+                    <b>Obs</b> startar du ett nytt teoritest kommer det pågående testet tas bort.
+                 </div>
+                 <div class="modal-footer">
+                    <button class="btn btn-default" data-dismiss="modal">Stäng</button>
+                    <a :href="'/teoritester/'+resume.slug" class="btn btn-alt">Nytt test</a>
+                    <a :href="'/teoritester/'+resume.slug+'/'+resume.resultId" class="btn btn-primary">Återuppta test</a>
+                 </div>
+              </div>
+           </div>
         </div>
     </div>
 </template>
@@ -56,20 +92,34 @@
             this.getQuizzes();
         },
         methods: {
+            startQuiz(quiz) {
+                let restart = this.startedQuizzes.find(x => x.quiz_id === quiz.id);
+                if(restart) {
+                    this.resume.resultId = restart.id;
+                    this.resume.slug = restart.quiz.slug;
+                    this.resume.title = restart.quiz.title;
+                    $('#resumequiz').modal('show');
+                    return;
+                }
+                window.location.href = '/teoritester/'+quiz.slug;
+            },
             getQuizzes() {
-                axios.get('/teori/get')
+                axios.get('/teoritester/get')
                 .then( (response) => {
-                    if(!response.data.length) {
+                    console.log(response);
+                    if(!response.data.languages.length) {
                         this.loading = false;
                         this.languages = [];
                         return;
                     };
-                    this.languages = response.data;
+                    this.startedQuizzes = response.data.startedQuizzes;
+                    this.languages = response.data.languages;
                     this.setActive(0);
                     this.loading = false;
                 })
                 .catch( (error) => {
                     console.log(error);
+                    this.loading = false;
                 });
             },
             setActive(index) {
@@ -96,7 +146,13 @@
         data() {
             return {
                 languages: [],
-                loading: true
+                loading: true,
+                startedQuizzes: [],
+                resume: {
+                    title: '',
+                    slug: '',
+                    resultId: null
+                }
             }
         }
     }
