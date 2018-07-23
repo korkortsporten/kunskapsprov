@@ -13,7 +13,7 @@
 	</div>
 </div>
 @endif
-<div class="row">
+<div class="row justify-content-center">
 	<div class="col-12 text-center">
 		<h2 class="title">Köp tillgång till teoritester</h2>
 	</div>

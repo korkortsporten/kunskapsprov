@@ -81,7 +81,7 @@
                             @endforeach
                             <div class="form-group  col-sm-12">
                                 <label for="name">Tid (Minuter)</label>
-                                <input type="number" class="form-control" name="time" step="any" placeholder="Tid (Minuter)" value="{{ $time }}">
+                                <input type="number" class="form-control" name="time" step="any" placeholder="Tid (Minuter)" value="{{ isset($time) ? $time : '' }}">
                             </div>
                             <div class="col-sm-12 form-group">
                                 <label for="name">Standard frågebild om ingen annan anges</label>
