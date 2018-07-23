@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title', 'Startsida')
+@section('title', 'Resultat')
 
 @section('pageTitle', 'Resultat')
 
@@ -16,8 +16,8 @@
 						<div class="row">
 							<div class="col-lg-12">
 								<p class="card-small-info">
-									<b>{{ $result->correctCount() }}</b> {{ $result->quiz->language->correct_text }} {{ $result->quiz->language->of_text }}
-									<b>{{ $result->quiz->questions->count() }}</b> {{ $result->quiz->language->question_text_plural }}
+									<b>{{ $result->correctCount() }}</b> rätt av
+									<b>{{ $result->quiz->questions->count() }}</b> frågor
 								</p>
 							</div>
 						</div>

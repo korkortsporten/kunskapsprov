@@ -2,18 +2,17 @@
 	<div class="card-content">
 		<li>
 			<a href="{{ route('account.index') }}">
-				<i class="fas fa-user"></i> | Profil
+				<feather-user class="panel-icon"></feather-user> | Profil
 			</a>
 		</li>
 		<li>
 			<a href="{{ route('account.security') }}">
-				<i class="fas fa-lock"></i> | Säkerhet
+				<feather-lock class="panel-icon"></feather-lock> | Säkerhet
 			</a>
 		</li>
 		<li>
 			<a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-				<i class="fas fa-sign-out-alt"></i>
-				Logga ut
+				<feather-log-out class="panel-icon"></feather-log-out> | Logga ut
 			</a>
 			<form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
 				@csrf

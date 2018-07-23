@@ -75,9 +75,24 @@
                     <b>Obs</b> startar du ett nytt teoritest kommer det pågående testet tas bort.
                  </div>
                  <div class="modal-footer">
-                    <button class="btn btn-default" data-dismiss="modal">Stäng</button>
-                    <a :href="'/teoritester/'+resume.slug" class="btn btn-alt">Nytt test</a>
-                    <a :href="'/teoritester/'+resume.slug+'/'+resume.resultId" class="btn btn-primary">Återuppta test</a>
+                    <div class="d-none d-sm-block">
+                        <button class="btn btn-default" data-dismiss="modal">Stäng</button>
+                        <a :href="'/teoritester/'+resume.slug" class="btn btn-alt">Nytt test</a>
+                        <a :href="'/teoritester/'+resume.slug+'/'+resume.resultId" class="btn btn-primary">Återuppta test</a>
+                    </div>
+                    <div class="d-block d-sm-none mr-auto">
+                        <div>
+                            <a :href="'/teoritester/'+resume.slug+'/'+resume.resultId" class="btn btn-primary">Återuppta test</a>
+                            <hr>
+                        </div>
+                        <div>
+                            <a :href="'/teoritester/'+resume.slug" class="btn btn-alt">Nytt test</a>
+                            <hr>
+                        </div>
+                        <div>
+                            <button class="btn btn-default" data-dismiss="modal">Stäng</button>
+                        </div>
+                    </div>
                  </div>
               </div>
            </div>
@@ -116,6 +131,7 @@
                     this.languages = response.data.languages;
                     this.setActive(0);
                     this.loading = false;
+                    console.log(this.languages);
                 })
                 .catch( (error) => {
                     console.log(error);

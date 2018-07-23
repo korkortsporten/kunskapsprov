@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title', 'Startsida')
+@section('title', 'Konto')
 
 @section('content')
 
@@ -23,12 +23,17 @@
 								<p><b>Email</b> {{ $user->email }}</p>
 							</li>
 							<li>
-								<p><b>Skapat</b> {{ $user->created_at }}</p>
-							</li>
-							<li>
-								<p><b>Senast uppdaterad</b> {{ $user->updated_at }}</p>
+								<p><b>Skapad</b> {{ $user->created_at }}</p>
 							</li>
 						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="col-sm-12">
+				<div class="card">
+					<div class="card-content">
+						<p class="card-title">Utgångsdatum</p>
+						<p>{{ date("d-m-Y", strtotime($user->end)) }}</p>
 					</div>
 				</div>
 			</div>

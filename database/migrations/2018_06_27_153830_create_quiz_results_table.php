@@ -16,7 +16,7 @@ class CreateQuizResultsTable extends Migration
         Schema::create('quiz_results', function (Blueprint $table) {
             $table->increments('id');
 
-            $table->unsignedInteger('user_id');
+            $table->unsignedInteger('user_id')->nullable();
             $table->foreign('user_id')
                 ->references('id')
                 ->on('users')

@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title', 'Startsida')
+@section('title', $result->quiz->title)
 
 @section('pageTitle', $result->quiz->title)
 
@@ -8,80 +8,53 @@
 
 <div class="row">
 	@if($result->quiz->approved)
-	<div class="col-lg-3 text-center">
-		<div class="card">
+		<div class="col-lg-3 col-md-5 card card-danger card-center text-center">
 			<div class="card-content">
 				@if($result->correctCount() >= $result->quiz->approved)
-					<p class="card-title">Godkänd</p>
-					<feather-check></feather-check>
+				<feather-check class="result-icon" stroke-width="1"></feather-check>
+				<p class="card-title">Godkänd</p>
 				@else
-					<p class="card-title">Icke godkänd</p>
-					<feather-x></feather-x>
+				<feather-x class="result-icon" stroke-width="1"></feather-x>
+				<p class="card-title">Inte godkänd</p>
 				@endif
 			</div>
 		</div>
-	</div>
-	@endif
-	<div class="col-lg-12">
-		<h3><b>Antal rätt: </b>{{ $result->correctCount() }} av {{ $result->quiz->questions->count() }}</h3>
 		@if($result->quiz->approved)
-		<h3><b>Antal rätt för att bli godkänd: </b>{{ $result->quiz->approved }}</h3>
+			<div class="col-12 text-center">
+				<p><b>Du behöver {{ $result->quiz->approved }} rätt för att bli godkänd</b></p>
+			</div>
 		@endif
+	@endif
+	<div class="col-12">
+		<div class="show">
+			<h4 class="progress-text"><b>{{ $result->correctCount() }}</b> rätt av <b>{{ $result->quiz->questions->count() }}</b> frågor</h4>
+			<div class="progress">
+				<div class="bar" style="width: {{ ( $result->correctCount() / $result->quiz->questions->count() ) * 100 }}%"></div>
+				<div class="bar incorrect" style="width: {{ ( $result->incorrectCount() / $result->quiz->questions->count() ) * 100 }}%"></div>
+			</div>
+		</div>
+	</div>
+	<div class="col-12">
+		<br>
 		@if($result->quiz->time)
-		<h3><b>Tid: </b>Du använde {{ ($result->quiz->time / 60) - gmdate("i", $result->time) }} av {{ ($result->quiz->time / 60) }} minuter</h3>
+			<h4>
+				<feather-clock class="result-info-icon"></feather-clock> 
+				Du använde {{ ($result->quiz->time / 60) - gmdate("i", $result->time) }} av {{ ($result->quiz->time / 60) }} minuter
+			</h4>
 		@endif
-		<h3><b>Datum: </b>{{ date("d-m-Y", strtotime($result->updated_at)) }}</h3>
+		<h4><feather-calendar class="result-info-icon"></feather-calendar> {{ date("d-m-Y", strtotime($result->updated_at)) }}</h4>
 		<br>
 	</div>
 	<div class="col-lg-12">
+		<h2>Alla frågor</h2>
 		<div class="card">
-			{{-- @foreach($result->answers as $i => $answer)
-				@if($answer->option_id)
-				<div class="card-section {{ $answer->option->correct ? 'answer-correct' : 'answer-wrong' }}">
-					<div class="card-content card-open-trigger" data-toggle="collapse" href="#collapse{{ $i }}">
-						<p class="card-title-small">{{ $language->question_text }} {{ $i + 1 }}</p>
-					</div>
-					<div id="collapse{{ $i }}" class="panel-collapse collapse">
-						<div class="card-content">
-							<div class="row">
-								<div class="col-lg-4">
-									<div class="card card-slim image">
-										<img src="/images/quiz/{{ $answer->option->question->image }}" alt="">
-									</div>
-								</div>
-								<div class="col-lg-8">
-									<h3 class="question-text">{{ $answer->option->question->question }}</h3>
-									<div class="card card-slim">
-										@foreach($answer->option->question->options as $option)
-											<div class="card-question">
-												@if( $option->correct )
-													<p class="question result-question result-right" unselectable="on">{{ $option->option }}</p>
-												@elseif( $answer->option->id == $option->id )
-													<p class="question result-question result-wrong" unselectable="on">{{ $option->option }}</p>
-												@else
-													<p class="question result-question" unselectable="on">
-														{{ $option->option }}
-													</p>
-												@endif
-											</div>
-										@endforeach
-									</div>
-									<h4><b>{{ $language->explanation_text }}</b></h4>
-									<p class="explanation" unselectable="on">{{ $answer->option->question->message }}</p>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				@endif
-			@endforeach --}}
 			@foreach($result->quiz->questions as $i => $question)
 				@php
 				$answerIndex = $question->answer($question->id, $result->answers);
 				@endphp
 				<div class="card-section {{ isset($answerIndex) && isset($result->answers[$answerIndex]->option) ? ($result->answers[$answerIndex]->option->correct ? 'answer-correct' : 'answer-wrong') : '' }}">
 					<div class="card-content card-open-trigger" data-toggle="collapse" href="#collapse{{ $i }}">
-						<p class="card-title-small">{{ $language->question_text }} {{ $i + 1 }}</p>
+						<p class="card-title-small">Fråga {{ $i + 1 }}</p>
 						@if(isset($answerIndex))
 						{!! $result->answers[$answerIndex]->marked ? '<feather-flag class="flag"></feather-flag>' : '' !!}
 						@endif
@@ -91,7 +64,7 @@
 							<div class="row">
 								<div class="col-lg-4">
 									<div class="card card-slim image">
-										<img src="/images/quiz/{{ $question->image }}" alt="">
+										<img src="/storage/questions/{{ $question->image }}" alt="">
 									</div>
 								</div>
 								<div class="col-lg-8">
@@ -109,7 +82,7 @@
 											</div>
 										@endforeach
 									</div>
-									<h4><b>{{ $language->explanation_text }}</b></h4>
+									<h4><b>Förklaring</b></h4>
 									<p class="explanation" unselectable="on">{{ $question->message }}</p>
 								</div>
 							</div>
@@ -119,6 +92,15 @@
 			@endforeach
 		</div>
 	</div>
+	@if(Auth::user())
+		<div class="col-12">
+			<hr>
+			<form action="{{ route('result.destroy', $result->id) }}" method="POST">
+				@csrf
+				<button class="btn btn-danger">Ta bort resultat</button>
+			</form>
+		</div>
+	@endif
 </div>
 
 @stop

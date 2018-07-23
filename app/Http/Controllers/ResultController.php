@@ -51,8 +51,11 @@ class ResultController extends Controller
      */
     public function show($id)
     {
-        
-        $result = QuizResult::where('id', $id)->where('user_id', Auth::user()->id)->first();
+        if(Auth::user()) {
+            $result = QuizResult::where('id', $id)->where('user_id', Auth::user()->id)->first();
+        } else {
+            $result = QuizResult::where('id', $id)->where('user_id', null)->first();
+        }
         if(!isset($result)) { abort(404); }
 
         $id = $result->quiz->id;
@@ -94,6 +97,11 @@ class ResultController extends Controller
      */
     public function destroy($id)
     {
-        //
+        if(!Auth::user()) {
+            abort(404);
+        }
+        $result = QuizResult::where('user_id', Auth::user()->id)->where('id', $id)->first();
+        $result->delete();
+        return redirect(route('result.index'));
     }
 }

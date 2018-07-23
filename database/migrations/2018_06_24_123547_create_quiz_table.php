@@ -21,11 +21,13 @@ class CreateQuizTable extends Migration
             //     ->references('id')
             //     ->on('languages')
             //     ->onDelete('set null');
+            $table->boolean('free')->default(0);
+            $table->boolean('visible')->default(1);
             $table->integer('approved')->nullable();
             $table->string('title');
             $table->string('slug')->unique();
             $table->string('image')->nullable();
-            $table->float('time', 8, 2);
+            $table->integer('time')->nullable();
             $table->timestamps();
         });
     }

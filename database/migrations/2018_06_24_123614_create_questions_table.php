@@ -23,7 +23,7 @@ class CreateQuestionsTable extends Migration
                 ->onDelete('cascade');
 
             $table->string('question');
-            $table->text('message');
+            $table->text('message')->nullable();
             $table->string('image')->nullable();
             $table->timestamps();
         });

@@ -1,16 +1,23 @@
 <?php
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
 Auth::routes();
+
+Route::get('/register', function() {
+    abort(404);
+});
 
 Route::get('/', 'HomeController@index')->name('index');
 
-Route::middleware('auth')->prefix('teoritester')->group(function () {
+Route::prefix('demo/teoritester')->group(function () {
+    Route::get('/', 'DemoController@index')->name('demo.index');
+});
+
+Route::middleware(['auth', 'QuizAccess'])->prefix('teoritester')->group(function () {
     Route::get('/', 'QuizController@index')->name('quiz.index');
     Route::get('/get', 'QuizController@getQuizzes');
+});
+
+Route::middleware('QuizAccess')->prefix('teoritester')->group(function () {
     Route::post('/start-quiz', 'QuizController@start');
     Route::get('/{slug}/{id?}', 'QuizController@show')->name('quiz.show');
     Route::post('/store', 'QuizController@store');
@@ -18,12 +25,29 @@ Route::middleware('auth')->prefix('teoritester')->group(function () {
     Route::post('/done', 'QuizController@done');
 });
 
-Route::middleware('auth')->prefix('resultat')->group(function () {
+
+// Results
+Route::middleware(['auth', 'QuizAccess'])->prefix('resultat')->group(function () {
     Route::get('/', 'ResultController@index')->name('result.index');
+    Route::post('/{id}/destroy', 'ResultController@destroy')->name('result.destroy');
+});
+
+Route::middleware('QuizAccess')->prefix('resultat')->group(function () {
     Route::get('/{id}', 'ResultController@show')->name('result.show');
 });
 
-Route::middleware('auth')->prefix('konto')->group(function () {
+// Checkout
+Route::middleware('QuizAccess')->prefix('checkout')->group(function () {
+    Route::get('/tack', 'CheckoutController@complete')->name('checkout.complete');
+    Route::get('/{slug}', 'CheckoutController@index')->name('checkout.index');
+    Route::post('/purchase', 'CheckoutController@purchase')->name('checkout.purchase');
+});
+
+Route::get('/aktivera', 'Auth\RegisterController@activate')->name('activate');
+Route::post('/aktivera', 'Auth\RegisterController@activateSubmit')->name('activate.submit');
+Route::get('/kop', 'HomeController@buy')->name('buy');
+
+Route::middleware(['auth', 'QuizAccess'])->prefix('konto')->group(function () {
     Route::get('/', 'UserController@index')->name('account.index');
     Route::post('/destroy', 'UserController@destroy')->name('account.destroy');
     Route::get('/säkerhet', 'UserController@security')->name('account.security');
@@ -40,4 +64,4 @@ Route::group(['prefix' => 'admin'], function () {
 });
 
 
-Route::get('/integritet', 'HomeController@privacyPolicy')->name('privacy-policy');
+Route::get('/villkor', 'HomeController@privacyPolicy')->name('legal');

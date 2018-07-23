@@ -21,7 +21,7 @@
 					</div>
 					<h2>{{ $plan->price }} Kr</h2>
 					<p>{{ $plan->description }}</p>
-					<button class="btn btn-block btn-gradient">KÖP</button>
+					<a href="{{ route('checkout.index', $plan->slug) }}" class="btn btn-block btn-gradient">KÖP</a>
 				</div>
 			</div>
 		</div>

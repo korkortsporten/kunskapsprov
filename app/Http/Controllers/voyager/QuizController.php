@@ -2,23 +2,24 @@
 
 namespace App\Http\Controllers\Voyager;
 
-use App\Quiz;
-use App\Quiz_t;
+use App\Language;
 use App\Option;
 use App\Option_t;
-use App\Language;
 use App\Question;
 use App\Question_t;
+use App\Quiz;
+use App\Quiz_t;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use TCG\Voyager\Database\Schema\SchemaManager;
 use TCG\Voyager\Events\BreadDataAdded;
 use TCG\Voyager\Events\BreadDataDeleted;
 use TCG\Voyager\Events\BreadDataUpdated;
 use TCG\Voyager\Events\BreadImagesDeleted;
 use TCG\Voyager\Facades\Voyager;
-use TCG\Voyager\Http\Controllers\VoyagerBaseController;
 use TCG\Voyager\Http\Controllers\Traits\BreadRelationshipParser;
+use TCG\Voyager\Http\Controllers\VoyagerBaseController;
 
 class QuizController extends VoyagerBaseController
 {
@@ -208,14 +209,136 @@ class QuizController extends VoyagerBaseController
         }
 
         // Edit
-        $questions = Question::where('id', $id)->get();
+        $questions = Question::where('quiz_id', $id)->get();
+        $quiz = Quiz::find($id);
+        $image = $quiz->image;
+        $time = round($quiz->time / 60);
 
-        return Voyager::view($view, compact('dataType', 'dataTypeContent', 'isModelTranslatable', 'questions'));
+        return Voyager::view($view, compact('dataType', 'dataTypeContent', 'isModelTranslatable', 'questions', 'image', 'time'));
+    }
+
+    private function storeQuestionImage($image)
+    {
+        $filename = uniqid().'.'.$image['imageExtension'];
+        Storage::disk('quizImages')->put($filename, file_get_contents($image['image']));
+        return $filename;
+    }
+
+    private function removeOldQuestionImage($image)
+    {
+        if(!$image) {return;}
+        Storage::disk('quizImages')->delete($image);
     }
 
     // POST BR(E)AD
     public function update(Request $request, $id)
     {
+        
+        try {
+        $quiz = Quiz::find($id);
+        $quiz->language_id = $request->language;
+        $quiz->free = $request->free === 'true'? true: false;
+        $quiz->visible = $request->visible === 'true'? true: false;
+        $quiz->approved = $request->approved;
+        $quiz->title = $request->title;
+        $quiz->slug = $request->slug;
+        $quiz->time = round($request->time * 60);
+        if($request->defaultImage['image']) {
+            $this->removeOldQuestionImage($quiz->image);
+            $quiz->image = $this->storeQuestionImage($request->defaultImage);
+        }
+        $quiz->save();
+        
+        //return response($request, 200);
+
+        //Loop trough questions
+        //return response($request, 200);
+        if(isset($request->questions)) {
+            foreach ($request->questions as $i => $newQuestion) {
+                $makeNewQuestion = false;
+                if(strpos($newQuestion['id'], 'new') !== false) {
+                    $makeNewQuestion = true;
+                }
+                if(!$makeNewQuestion) {
+                    $question = Question::where('id', $newQuestion['id'])->first();
+                    $question->question = $newQuestion['question'];
+                    $question->message = $newQuestion['message'];
+                    // Image
+                    if(isset($newQuestion['image'])) {
+                        $this->removeOldQuestionImage($question->image);
+                        $question->image = $this->storeQuestionImage($newQuestion);
+                    }
+                    $question->save();
+                } else {
+                    $question = new Question;
+                    $question->quiz_id = $quiz->id;
+                    $question->question = $newQuestion['question'];
+                    $question->message = $newQuestion['message'];
+                    // Image
+                    if(isset($newQuestion['image'])) {
+                        $question->image = $this->storeQuestionImage($newQuestion);
+                    }
+                    $question->save();
+                }
+
+                if(isset($newQuestion['options'])) {
+                    foreach($newQuestion['options'] as $newOption) {
+                        //return response($newOption->correct, 200);
+                        if(isset($newOption['id'])) {
+                            $option = Option::where('id', $newOption['id'])->first();
+                            $option->option = $newOption['option'];
+                            $option->correct = $newOption['correct']  === 'true'? true: false;
+                            $option->save();
+                        } else {
+                            $option = new Option;
+                            $option->question_id = $question->id;
+                            $option->option = $newOption['option'];
+                            $option->correct = $newOption['correct']  === 'true'? true: false;
+                            $option->save();
+                        }
+                    }
+                }
+            }
+        }
+        
+
+        // Remove questions and options
+        if(isset($request->removeOptions)) {
+            foreach($request->removeOptions as $option) {
+                Option::find($option)->delete();
+            }
+        }
+        if(isset($request->removeQuestions)) {
+            foreach($request->removeQuestions as $question) {
+                Question::find($question)->delete();
+            }
+        }
+
+        // file_put_contents('fileName', $request);
+        // try {
+        //     //return response($request->questions[69], 200);
+        //     Storage::disk('quizImages')->put(uniqid().'.'.$request->questions[69]['imageExtension'], file_get_contents($request->questions[69]['image']));
+        // } catch (\Exception $e) {
+        //     return response($e, 200);
+        // }
+        // return response($request, 200);
+        } catch (\Exception $e) {
+            return response($e, 200);
+        }
+        return response('updated', 200);
+
+        $questions = $request->question;
+        foreach($questions as $i => $question) {
+            dump($question);
+            $name = 'option'.$i;
+            $array = $request->$name;
+            foreach($array as $j => $option) {
+                dump($j.': '.$option);
+            }
+            dump('--------------');
+        }
+        dd('end');
+
         $slug = $this->getSlug($request);
 
         $dataType = Voyager::model('DataType')->where('slug', '=', $slug)->first();
@@ -264,6 +387,7 @@ class QuizController extends VoyagerBaseController
 
     public function create(Request $request)
     {
+
         $slug = $this->getSlug($request);
 
         $dataType = Voyager::model('DataType')->where('slug', '=', $slug)->first();
@@ -291,7 +415,7 @@ class QuizController extends VoyagerBaseController
         if (view()->exists("voyager::$slug.edit-add")) {
             $view = "voyager::$slug.edit-add";
         }
-        $view = "voyager::$slug.add";
+        //$view = "voyager::$slug.add";
 
         $languages = Language::all();
 
@@ -307,66 +431,48 @@ class QuizController extends VoyagerBaseController
      */
     public function store(Request $request)
     {
-        // Quiz
-        //$count = 0;
-        //return response($request, 200);
-        $request->questions = json_decode($request->questions, true);
-        //return response($request, 200);
-        // foreach($request->questions as $question) {
-        //     $question = new Question;
-        //     $question->quiz_id = 5;
-        //     $question->question = $question['question'];
-        //     $question->image = $question['image'];
-        //     $question->message = $question['message'];
-        //     try{
-        //         $question->save();
-        //     }
-        //     catch(\Exception $e){
-        //         return response($question, 200);
-        //     }
-            
-        // }
-        //return response('pls', 200);
-        // return response($request->questions, 200);
+        //return response($request->defaultImage['image'], 200);
+        try {
         $quiz = new Quiz;
+        $quiz->language_id = $request->language;
+        $quiz->free = $request->free === 'true'? true: false;
+        $quiz->visible = $request->visible === 'true'? true: false;
+        $quiz->approved = $request->approved;
+        $quiz->title = $request->title;
         $quiz->slug = $request->slug;
-        $quiz->time = $request->slug;
-        $quiz->image = null;
+        $quiz->time = round($request->time * 60);
+        if($request->defaultImage['image']) {
+            $quiz->image = $this->storeQuestionImage($request->defaultImage);
+        }
         $quiz->save();
 
-        $quiz_t = new Quiz_t;
-        $quiz_t->quiz_id = $quiz->id;
-        $quiz_t->title = $request->title;
-        $quiz_t->language_id = $request->language_id;
-        $quiz_t->save();
-
-        foreach($request->questions as $questionInput) {
+        if(!isset($request->questions)) {
+            return response('stored', 200);
+        }
+        foreach($request->questions as $newQuestion) {
             $question = new Question;
             $question->quiz_id = $quiz->id;
-            $question->image = $questionInput['image'];
+            $question->question = $newQuestion['question'];
+            $question->message = $newQuestion['message'];
+            if(isset($newQuestion['image'])) {
+                $question->image = $this->storeQuestionImage($newQuestion);
+            }
             $question->save();
 
-            $question_t = new Question_t;
-            $question_t->question_id = $question->id;
-            $question_t->question = $questionInput['question'];
-            $question_t->message = $questionInput['message'];
-            $question_t->language_id = $request->language_id;
-            $question_t->save();
-
-            foreach ($questionInput['options'] as $optionInput) {
-                $option = new Option;
-                $option->question_id = $question->id;
-                $option->is_right = $optionInput['correct'];
-                $option->save();
-
-                $option_t = new Option_t;
-                $option_t->option_id = $option->id;
-                $option_t->option = $optionInput['option'];
-                $option_t->language_id = $request->language_id;
-                $option_t->save();
+            if(isset($newQuestion['options'])) {
+                foreach($newQuestion['options'] as $newOption) {
+                    $option = new Option;
+                    $option->question_id = $question->id;
+                    $option->option = $newOption['option'];
+                    $option->correct = $newOption['correct']  === 'true'? true: false;
+                    $option->save();
+                }
             }
         }
-        return response($request, 200);
+        } catch (\Exception $e) {
+            return response($e, 200);
+        }
+        return response('stored', 200);
         dd($request);
         $slug = $this->getSlug($request);
 

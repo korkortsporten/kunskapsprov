@@ -24,11 +24,19 @@ class HomeController extends Controller
      */
     public function index()
     {
+        return redirect(route('buy'));
         $plans = Plan::all();
         return view('home.index')->withPlans($plans);
     }
+
     public function privacyPolicy()
     {
         return view('home.privacy-policy');
+    }
+
+    public function buy()
+    {
+        $plans = Plan::all();
+        return view('home.buy')->withPlans($plans);
     }
 }

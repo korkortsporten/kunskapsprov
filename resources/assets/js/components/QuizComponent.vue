@@ -9,9 +9,9 @@
             </div>
             <div v-for="(question, i) in questions">
                 <div class="card-section">
-                    <div v-on:click="goToQuestion(i)" class="card-content goto">
+                    <div v-on:click="goToQuestion(i)" class="card-content goto" :class="{'question-done' : answers[i], 'question-marked' : marks[i]}">
                         <div class="goto-question">
-                            <img class="d-none d-sm-block" :src="'/images/quiz/'+question.image" alt="">
+                            <img class="d-none d-sm-block" :src="'/storage/questions/'+question.image" alt="">
                             <h4 style="margin-top: 10px;">{{ question.question }}</h4>
                         </div>
                         <div class="goto-status">
@@ -31,7 +31,7 @@
                 <p class="meaning"><span class="block block-marked"></span>Markerad</p>
             </div>
             <div class="col-sm-6 col-6">
-                <h4 class="quiz-header">{{ language.question_text }} <b>{{ questionIndex + 1 }}</b> {{ language.of_text }} <b>{{ questions.length }}</b></h4>
+                <h4 class="quiz-header">Fråga <b>{{ questionIndex + 1 }}</b> av <b>{{ questions.length }}</b></h4>
             </div>
             <div v-if="displayTime" class="col-sm-6 col-6 text-right">
                 <h4 class="quiz-header">{{ displayTime }} <feather-clock class="time-icon"></feather-clock></h4>
@@ -66,7 +66,11 @@
             </div>
             <div class="col-lg-6">
                 <div class="card card-slim image">
-                    <img :src="'/images/quiz/'+questions[questionIndex].image" alt="" unselectable="on">
+                    <img :src="'/storage/questions/'+questions[questionIndex].image" v-on:click="bigImage = 1" alt="" unselectable="on">
+                    <div v-if="bigImage" v-on:click="bigImage = 0" class="image-big">
+                        <feather-x class="x" stroke-width="2"></feather-x>
+                        <img :src="'/storage/questions/'+questions[questionIndex].image" alt="" unselectable="on">
+                    </div>
                 </div>
             </div>
             <div class="col-lg-6">
@@ -186,7 +190,6 @@
             },
             progress() {
                 return Math.round( (100 / this.questions.length) * 100 );//Math.round( (this.currentQuestion / this.quiz.questionCount) * 100 );
-                return 0;
             },
             overview() {
                 if(this.showOverview) {
@@ -286,7 +289,8 @@
                 axios.post('/teoritester/store-mark', {
                     resultId: this.quiz.resultId,
                     questionId: questionId,
-                    value: value
+                    value: value,
+                    time: this.quiz.time
                 })
                 .then( (response) => {
                     this.markLoading = false;
@@ -351,6 +355,7 @@
         },
         data() {
             return {
+                bigImage: false,
                 questionLoading: false,
                 markLoading: false,
                 questions: [],
@@ -374,6 +379,9 @@
 <style scoped lang="scss">
 
 @import "../../sass/variables";
+
+
+
 
 .btn-primary {
     color: $text4 !important;
@@ -469,6 +477,14 @@
     right: 20px;
     transform: translateY(-50%);
     cursor: pointer;
+}
+
+.question-done {
+    background: rgba($alt, 0.2) !important;
+}
+
+.question-marked {
+    background: rgba($warning, 0.2) !important;
 }
 
 .goto {
@@ -589,7 +605,7 @@
 .progress {
     position: relative;
     width: 100%;
-    height: 8px;
+    height: 12px;
     background: $gray2;
     border-radius: 0 !important;
     margin-bottom: 30px;
@@ -598,7 +614,7 @@
     .bar {
         position: relative;
         background: $gray2;
-        height: 8px;
+        height: 12px;
         float: left;
         border-radius: 0 !important;
         border-right: 1px solid #FFF;
@@ -647,8 +663,10 @@
     border-radius: 4px;
     overflow: hidden;
 
+
     img {
         width: 100%;
+        cursor: zoom-in;
     }
 }
 

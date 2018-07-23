@@ -18,6 +18,7 @@ window.Vue = require('vue');
 Vue.component('example-component', require('./components/ExampleComponent.vue'));
 Vue.component('quiz', require('./components/QuizComponent.vue'));
 Vue.component('quizzes', require('./components/QuizzesComponent.vue'));
+Vue.component('payment', require('./components/PaymentComponent.vue'));
 
 
 const app = new Vue({
@@ -30,17 +31,10 @@ const app = new Vue({
 				document.getElementById('delteUser').disabled = true;
 			}
     	},
-        menu() {
-            if( !this.menuToggle ) {
-                this.menuToggle = true;
-                document.getElementById('mobile-nav').style.display = 'block';
-            } else {
-                this.menuToggle = false;
-                document.getElementById('mobile-nav').style.display = 'none';
-            }
-        }
     },
     data: {
-        menuToggle: false
+        menuToggle: false,
+        menu1: false,
+        menu2: false
     }
 });

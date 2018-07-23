@@ -26,4 +26,27 @@ class User extends \TCG\Voyager\Models\User
     protected $hidden = [
         'password', 'remember_token',
     ];
+
+    public function subscription()
+    {
+        return $this->hasOne('App\Subscription')->orderBy('created_at', 'desc');
+    }
+
+    public function subscriptions()
+    {
+        return $this->hasMany('App\Subscription');
+    }
+
+    public function access()
+    {
+        $expiration = $this->end;
+        if(!$expiration) {return true;}
+
+        date_default_timezone_set("Europe/Stockholm");
+        $now = date('Y-m-d H:i:s');
+        if($expiration > $now) {
+            return true;
+        }
+        return false;
+    }
 }

@@ -1,6 +1,7 @@
 @extends('layouts.main')
 
-@section('title', 'Startsida')
+@section('title', 'Teoritester')
+
 @section('pageTitle', 'Teoritester')
 
 @section('content')
