@@ -294,6 +294,15 @@ a:hover {
 	}
 }
 
+.card-success {
+	border-color: $success;
+	background: $success;
+	* {
+		color: $text4 !important;
+		stroke: $text4 !important;
+	}
+}
+
 .card-slim {
 	border-width: 1px;
 }

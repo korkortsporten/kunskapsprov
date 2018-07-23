@@ -26,7 +26,7 @@
             <div class="col-lg-3 col-md-4 col-sm-6 col-6" v-for="(language, i) in languages">
                 <div v-on:click="selectLanguage(i)" class="language" v-bind:class="{ active: language.active }">
                     <div class="image">
-                        <img :src="'/images/' + language.image" :alt="language.language">
+                        <img :src="'/storage/' + language.image" :alt="language.language">
                     </div>
                 </div>
             </div>
@@ -50,7 +50,7 @@
                                     <p class="card-small-info">{{ quiz.question_count.count }} Frågor</p>
                                 </div>
                                 <div class="col-6 text-right">
-                                    <p class="card-small-info">{{ (quiz.time / 60) }} Minuter</p>
+                                    <p v-if="quiz.time" class="card-small-info">{{ (quiz.time / 60) }} Minuter</p>
                                 </div>
                             </div>
                         </div>

@@ -8,7 +8,7 @@
 
 <div class="row">
 	@if($result->quiz->approved)
-		<div class="col-lg-3 col-md-5 card card-danger card-center text-center">
+		<div class="col-lg-3 col-md-5 card card-center text-center {{ $result->correctCount() >= $result->quiz->approved ? '' : 'card-danger' }}">
 			<div class="card-content">
 				@if($result->correctCount() >= $result->quiz->approved)
 				<feather-check class="result-icon" stroke-width="1"></feather-check>
