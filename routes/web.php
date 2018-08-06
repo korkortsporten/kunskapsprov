@@ -65,3 +65,7 @@ Route::group(['prefix' => 'admin'], function () {
 
 
 Route::get('/villkor', 'HomeController@privacyPolicy')->name('legal');
+
+// teoritester Admin
+Route::post('/admin/teoritester/image/destroy', 'voyager\QuizController@destroyQuestionImage')->name('destroy.quiz.question.image');
+Route::post('/admin/teoritester/quiz/image/destroy', 'voyager\QuizController@destroyQuizImage')->name('destroy.quiz.image');

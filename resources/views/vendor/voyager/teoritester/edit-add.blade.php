@@ -87,6 +87,7 @@
                                 <label for="name">Standard frågebild om ingen annan anges</label>
                                 @if(isset($image))
                                     <img src="{{ '/storage/questions/'.$image }}" style="max-width:200px; height:auto; clear:both; display:block; padding:2px; border:1px solid #ddd; margin-bottom:10px;">
+                                    <div class="btn btn-small btn-danger remove-quiz-image" data-image-id="{{ $quizId }}">Ta bort bild</div>
                                 @endif
                                 <input type="file" name="image" accept="image/*">
                             </div>
@@ -105,27 +106,29 @@
                                             </div>
                                             <div class="form-group">
                                                 <label for="">Bild</label>
+                                                @if($question->image)
                                                 <img src="{{ '/storage/questions/'.$question->image }}" style="max-width:200px; height:auto; clear:both; display:block; padding:2px; border:1px solid #ddd; margin-bottom:10px;">
+                                                <div class="btn btn-small btn-danger remove-image" data-image-id="{{ $question->id }}">Ta bort bild</div>
+                                                @endif
                                                 <input class="image" data-id="{{ $i }}" type="file" name="question_image" accept="image/*">
                                             </div>
                                             <div class="form-group">
                                                 <label for="message">Förklaring</label>
                                                 <textarea class="form-control message" name="message" id="" rows="3">{{ $question->message }}</textarea>
                                             </div>
-
                                             <!-- Options -->
                                             <div class="row">
-                                                <div class="col-lg-11 col-lg-offset-1">
+                                                <div class="col-lg-11 col-lg-offset-1 col-md-11 col-md-offset-1 col-sm-11 col-sm-offset-1">
                                                     <h3>Svarsalternativ</h3>
                                                     <div class="options">
                                                         @foreach($question->options as $j => $option)
                                                             <div class="row option-con">
                                                                 <input type="hidden" name="option_id" value="{{ $option->id }}">
-                                                                <div class="form-group col-lg-10">
+                                                                <div class="form-group col-lg-10 col-md-10 col-sm-10 col-xs-10">
                                                                     <label for="">Svarsalternativ</label>
                                                                     <input required type="text" class="form-control option" name="option" placeholder="Fråga" value="{{ $option->option }}">
                                                                 </div>
-                                                                <div class="form-group col-lg-2">
+                                                                <div class="form-group col-lg-2 col-md-2 col-sm-2 col-xs-2">
                                                                     <br>
                                                                     <input type="checkbox" name="correct" class="toggleswitch correct" {{ $option->correct ? 'checked' : '' }}>
                                                                     <span style="margin-left: 10px;" data-id="{{ $option->id }}" class="btn btn-danger remove-option"><span class="icon voyager-trash"></span></span>
@@ -151,6 +154,14 @@
 
                         <div class="panel-footer">
                             <button type="submit" class="btn btn-primary submit-form">Spara</button><br>
+                            <div class="clearfix loading-con uploading">
+                                <div class="loading">
+                                    <i class="voyager-helm"></i>
+                                </div>
+                                <div class="loading-message">
+                                    <p>Sparar teoritest. Detta kan ta lång tid beroende på hur många bilder som laddas upp</p>
+                                </div>
+                            </div>
                             <div class="message-box">
                                 <p>Verkar inte som du har fyllt i alla fält</p>
                             </div>
@@ -209,6 +220,36 @@
         .message-box p {
             color: #FA2A00;
         }
+        .voyager-helm {
+            font-size: 50px;
+            line-height: 50px;
+            display: block;
+            height: 50px;
+        }
+        .loading-message {
+            float: left;
+            width: 100%;
+        }
+        .loading-con {
+            display: none;
+            width: 100%;
+        }
+        .loading {
+            display: block;
+            float: left;
+            animation-name: spin !important;
+            animation-duration: 5000ms !important;
+            animation-iteration-count: infinite !important;
+            animation-timing-function: linear !important; 
+        }
+        @keyframes spin {
+            from {
+                transform:rotate(0deg);
+            }
+            to {
+                transform:rotate(360deg);
+            }
+        }
     </style>
 @stop
 
@@ -223,6 +264,46 @@
             image: '',
             imageExtension: ''
         };
+
+        // Remove Quiz image
+        $('.remove-quiz-image').click( function() {
+            var imageId = $(this).data('image-id');
+            var button = this;
+            $.ajax({
+                url: '{{ route('destroy.quiz.image') }}',
+                method: 'POST',
+                data: {id: imageId},
+            }).done(function(response) {
+                console.log('sucess');
+                console.log($(button).prev());
+                $(button).prev().remove();
+                $(button).remove();
+                console.log(response);
+            }).fail( function(err) {
+                console.log('error');
+                alert('Kunde inta ta bort bild');
+            });
+        });
+
+        // Remove Question image
+        $('.remove-image').click( function() {
+            var imageId = $(this).data('image-id');
+            var button = this;
+            $.ajax({
+                url: '{{ route('destroy.quiz.question.image') }}',
+                method: 'POST',
+                data: {id: imageId},
+            }).done(function(response) {
+                console.log('sucess');
+                console.log($(button).prev());
+                $(button).prev().remove();
+                $(button).remove();
+                console.log(response);
+            }).fail( function(err) {
+                console.log('error');
+                alert('Kunde inta ta bort bild');
+            });
+        });
 
         // Default Image
         $('input[name="image"]').change( function() {
@@ -511,6 +592,7 @@
             }
 
             $('.submit-form').prop('disabled',true);
+            $('.uploading').show();
 
             var method = 'POST';
             if($('input[name="_method"]').val()) {
@@ -543,9 +625,11 @@
                 console.log(response);
                 newQuestions = [];
                 $('.submit-form').prop('disabled',false);
+                $('.uploading').hide();
                 window.location.href = "/admin/teoritester/";
             }).fail( function(err) {
                 $('.submit-form').prop('disabled',false);
+                $('.uploading').hide();
                 console.log('error');
                 alert(err.status);
                 console.log(err);

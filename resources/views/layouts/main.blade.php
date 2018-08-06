@@ -121,7 +121,6 @@
                     <div class="col-12 d-sm-none text-left">
                         <br>
                         <p><a style="color: #696969; font-size: 1rem;" href="{{ route('legal') }}">Integritet</a></p>
-                        <p><a style="color: #696969; font-size: 1rem;" href="">Kontakt</a></p>
                     </div>
                 </div>
             </div>

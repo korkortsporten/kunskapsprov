@@ -143,6 +143,8 @@ class CheckoutController extends Controller
         } catch(\Stripe\Error\Base $e) {
             $request->session()->flash('cardError', $e->getMessage());
             return back()->withInput();
+        } catch (\Exception $e) {
+            return view('errors.checkout-error');
         }
 
 

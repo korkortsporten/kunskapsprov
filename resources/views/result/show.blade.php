@@ -64,7 +64,7 @@
 							<div class="row">
 								<div class="col-lg-4">
 									<div class="card card-slim image">
-										<img src="/storage/questions/{{ $question->image }}" alt="">
+										<img src="/storage/questions/{{ $question->image ? $question->image : $result->quiz->image }}" alt="">
 									</div>
 								</div>
 								<div class="col-lg-8">
@@ -94,7 +94,6 @@
 	</div>
 	@if(Auth::user())
 		<div class="col-12">
-			<hr>
 			<form action="{{ route('result.destroy', $result->id) }}" method="POST">
 				@csrf
 				<button class="btn btn-danger">Ta bort resultat</button>

@@ -4,11 +4,8 @@ namespace App\Http\Controllers\Voyager;
 
 use App\Language;
 use App\Option;
-use App\Option_t;
 use App\Question;
-use App\Question_t;
 use App\Quiz;
-use App\Quiz_t;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -35,6 +32,38 @@ class QuizController extends VoyagerBaseController
     //      Browse our Data Type (B)READ
     //
     //****************************************
+
+    public function destroyQuizImage(Request $request)
+    {
+        try {
+            $quiz = Quiz::find($request->id);
+            if(!(int)Voyager::can('edit_quiz')) {
+                abort(404);
+            }
+            $this->removeOldQuestionImage($quiz->image);
+            $quiz->image = null;
+            $quiz->save();
+            return response('deleted', 200);
+        } catch (\Exception $e) {
+            return response($e, 200);
+        }
+    }
+
+    public function destroyQuestionImage(Request $request)
+    {
+        try {
+            $question = Question::find($request->id);
+            if(!(int)Voyager::can('edit_quiz')) {
+                abort(404);
+            }
+            $this->removeOldQuestionImage($question->image);
+            $question->image = null;
+            $question->save();
+            return response('deleted', 200);
+        } catch (\Exception $e) {
+            return response($e, 200);
+        }
+    }
 
     public function index(Request $request)
     {
@@ -212,9 +241,10 @@ class QuizController extends VoyagerBaseController
         $questions = Question::where('quiz_id', $id)->get();
         $quiz = Quiz::find($id);
         $image = $quiz->image;
+        $quizId = $quiz->id;
         $time = round($quiz->time / 60);
 
-        return Voyager::view($view, compact('dataType', 'dataTypeContent', 'isModelTranslatable', 'questions', 'image', 'time'));
+        return Voyager::view($view, compact('dataType', 'dataTypeContent', 'isModelTranslatable', 'questions', 'image', 'time', 'quizId'));
     }
 
     private function storeQuestionImage($image)

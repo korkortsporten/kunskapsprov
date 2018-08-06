@@ -19,10 +19,4 @@ class DemoController extends Controller
     	//dd($quizzes[0]);
     	return view('demo.index')->withQuizzes($quizzes);
     }
-
-    // public function results()
-    // {
-    // 	$quizResults = QuizResult::where('complete', 1)->where('user_id', null)->orderBy('updated_at', 'desc')->paginate(14);
-    // 	return view('result.index')->withResults($quizResults);
-    // }
 }
