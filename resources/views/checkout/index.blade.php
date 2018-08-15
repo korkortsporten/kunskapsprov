@@ -98,7 +98,7 @@
 						@endif
 						<div class="form-group">
 				            <input required id="accept" name="accept" type="checkbox">
-				            <label for="accept">Jag godkänner <a href="/villkor">användarvillkoren</a><br> </label>
+				            <label for="accept">Jag godkänner <a href="/villkor">Villkoren</a><br> </label>
 				            @if ($errors->has('accept'))
 								<span class="text-danger">
 									<strong>{{ $errors->first('accept') }}</strong>

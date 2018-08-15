@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Plan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
@@ -24,7 +25,11 @@ class HomeController extends Controller
      */
     public function index()
     {
+        if(Auth::check()) {
+            return redirect(route('quiz.index'));
+        }
         return redirect(route('buy'));
+        
         $plans = Plan::all();
         return view('home.index')->withPlans($plans);
     }

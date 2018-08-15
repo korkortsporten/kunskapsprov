@@ -13,8 +13,17 @@
 	</div>
 </div>
 @endif
+<div class="row">
+	<div class="col-12 text-center">
+		<h2 class="title">Har du redan en aktiveringskod?</h2>
+	</div>
+	<div class="col-12 text-center">
+		<a href="{{ route('activate') }}" class="btn btn-gradient">Aktivera konto</a>
+	</div>
+</div>
 <div class="row justify-content-center">
 	<div class="col-12 text-center">
+		<hr>
 		<h2 class="title">Köp tillgång till teoritester</h2>
 	</div>
 	@foreach($plans as $plan)
@@ -31,15 +40,6 @@
 			</div>
 		</div>
 	@endforeach
-</div>
-<div class="row">
-	<div class="col-12 text-center">
-		<hr>
-		<h2 class="title">Har du redan en aktiveringskod?</h2>
-	</div>
-	<div class="col-12 text-center">
-		<a href="{{ route('activate') }}" class="btn btn-gradient">Aktivera konto</a>
-	</div>
 </div>
 
 @stop
