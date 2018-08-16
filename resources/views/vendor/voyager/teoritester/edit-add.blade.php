@@ -79,6 +79,7 @@
                                     </div>
                                 @endif
                             @endforeach
+                            <input type="hidden" name="quiz-id" value="{{ $quizId }}">
                             <div class="form-group  col-sm-12">
                                 <label for="name">Tid (Minuter)</label>
                                 <input type="number" class="form-control" name="time" step="any" placeholder="Tid (Minuter)" value="{{ isset($time) ? $time : '' }}">
@@ -522,13 +523,28 @@
             });
         }
 
-        
+        var slugValid = false;
         function validateSlug(value) {
+            slugValid = 'validating';
+            var quizId = $('input[name="quiz-id"]').val();
+            console.log(quizId);
+            var slugData = { id: quizId, slug: value };
             var regex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-            if(regex.test(value)) {
-                return true;
+
+            if(!regex.test(value)) {
+                return false;
             }
-            return false;
+
+            $.ajax({
+                url: '{{ route('destroy.validate.slug') }}',
+                method: 'POST',
+                data: slugData
+            }).done(function(response) {
+                slugValid = true;
+            }).fail( function(err) {
+                slugValid = false;
+            });
+            return true;
         }
 
         function required(value) {
@@ -555,6 +571,8 @@
                 valid = false;
                 $('input[name="title"]').addClass('error');
             }
+            
+
             if(!validateSlug(slug)){
                 valid = false;
                 $('input[name="slug"]').addClass('error');
@@ -591,9 +609,6 @@
                 return;
             }
 
-            $('.submit-form').prop('disabled',true);
-            $('.uploading').show();
-
             var method = 'POST';
             if($('input[name="_method"]').val()) {
                 var method = $('input[name="_method"]').val();
@@ -615,7 +630,28 @@
                 removeOptions: removeOptions
             }
 
-            console.log({data});
+            $('.submit-form').prop('disabled',true);
+            var submitInterval = setInterval( function() {
+                if(slugValid === 'validating') {
+                    return;
+                }
+                if(slugValid === true) {
+                    submitForm(method, data);
+                    clearInterval(submitInterval);
+                } else {
+                    $('.submit-form').prop('disabled',false);
+                    $('input[name="slug"]').addClass('error');
+                    $('.message-box').show();
+                    clearInterval(submitInterval);
+                }
+
+                
+            }, 100)
+        });
+
+        function submitForm(method, data) {
+
+            $('.uploading').show();
             $.ajax({
                 url: $('form.form-edit-add').attr('action'),
                 method: method,
@@ -635,7 +671,7 @@
                 console.log(err);
                 newQuestions = [];
             });
-        });
+        }
 
         // ***** OLD ***** //
         

@@ -33,6 +33,16 @@ class QuizController extends VoyagerBaseController
     //
     //****************************************
 
+    public function validateSlug(Request $request)
+    {
+        sleep(1);
+        $valid = $request->validate([
+            'slug' => 'unique:quiz,slug,'.$request->id
+        ]);
+
+        return response('valid', 200);
+    }
+
     public function destroyQuizImage(Request $request)
     {
         try {
