@@ -277,8 +277,8 @@ class QuizController extends VoyagerBaseController
         try {
         $quiz = Quiz::find($id);
         $quiz->language_id = $request->language;
-        $quiz->free = $request->free === 'true'? true: false;
-        $quiz->visible = $request->visible === 'true'? true: false;
+        $quiz->free = $request->free;// === 'true'? true: false;
+        $quiz->visible = $request->visible;// === 'true'? true: false;
         $quiz->approved = $request->approved;
         $quiz->title = $request->title;
         $quiz->slug = $request->slug;
