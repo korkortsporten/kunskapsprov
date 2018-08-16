@@ -79,7 +79,9 @@
                                     </div>
                                 @endif
                             @endforeach
-                            <input type="hidden" name="quiz-id" value="{{ $quizId }}">
+                            @if(isset($quizId))
+                                <input type="hidden" name="quiz-id" value="{{ $quizId }}">
+                            @endif
                             <div class="form-group  col-sm-12">
                                 <label for="name">Tid (Minuter)</label>
                                 <input type="number" class="form-control" name="time" step="any" placeholder="Tid (Minuter)" value="{{ isset($time) ? $time : '' }}">
