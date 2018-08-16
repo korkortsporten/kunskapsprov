@@ -537,6 +537,11 @@
                 return false;
             }
 
+            if(!quizId) {
+                slugValid = true;
+                return true;
+            }
+
             $.ajax({
                 url: '{{ route('destroy.validate.slug') }}',
                 method: 'POST',
