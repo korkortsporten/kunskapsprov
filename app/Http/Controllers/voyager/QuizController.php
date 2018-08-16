@@ -363,7 +363,7 @@ class QuizController extends VoyagerBaseController
         // }
         // return response($request, 200);
         } catch (\Exception $e) {
-            return response($e, 200);
+            return response($e, 500);
         }
         return response('updated', 200);
 
