@@ -165,7 +165,7 @@
                                     <p>Sparar teoritest. Detta kan ta lång tid beroende på hur många bilder som laddas upp</p>
                                 </div>
                             </div>
-                            <div class="message-box">
+                            <div class="message-box alert alert-danger">
                                 <p>Verkar inte som du har fyllt i alla fält</p>
                             </div>
                         </div>
@@ -217,11 +217,6 @@
         }
         .message-box {
             display: none;
-            padding: 20px;
-            border: 2px solid #FA2A00 !important;
-        }
-        .message-box p {
-            color: #FA2A00;
         }
         .voyager-helm {
             font-size: 50px;
