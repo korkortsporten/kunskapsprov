@@ -4,6 +4,7 @@
 
 @section('content')
 
+@if(setting('site.checkout'))
 <div class="row justify-content-lg-center">
 	<div class="col-lg-6">
 		<form id="payment-form" action="{{ route('checkout.purchase') }}" method="post" class="row">
@@ -112,6 +113,13 @@
 		</form>
 	</div>
 </div>
+@else
+<div class="row justify-content-lg-center">
+	<div class="col-lg-6">
+		<h3>Just nu kan man inte köpa tillgång till teoritester</h3>
+	</div>
+</div>
+@endif
 
 @stop
 
