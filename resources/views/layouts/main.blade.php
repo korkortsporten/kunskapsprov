@@ -116,11 +116,10 @@
                     </div>
                     <div class="col-lg-8 col-md-8 col-sm-8 d-none d-sm-block">
                         <p class="footer-link"><a href="{{ route('legal') }}">Villkor</a></p>
-                        {{-- <p class="footer-link"><a href="">Kontakt</a></p> --}}
                     </div>
                     <div class="col-12 d-sm-none text-left">
                         <br>
-                        <p><a style="color: #696969; font-size: 1rem;" href="{{ route('legal') }}">Integritet</a></p>
+                        <p><a style="color: #696969; font-size: 1rem;" href="{{ route('legal') }}">Villkor</a></p>
                     </div>
                 </div>
             </div>

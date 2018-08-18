@@ -83,7 +83,7 @@
 										@endforeach
 									</div>
 									<h4><b>Förklaring</b></h4>
-									<p class="explanation" unselectable="on">{{ $question->message }}</p>
+									<p class="explanation" unselectable="on">{!! $question->message !!}</p>
 								</div>
 							</div>
 						</div>

@@ -117,7 +117,7 @@
                                             </div>
                                             <div class="form-group">
                                                 <label for="message">Förklaring</label>
-                                                <textarea class="form-control message" name="message" id="" rows="3">{{ $question->message }}</textarea>
+                                                <textarea class="richTextBox form-control message" name="message" id="message{{ $i }}" rows="3">{{ $question->message }}</textarea>
                                             </div>
                                             <!-- Options -->
                                             <div class="row">
@@ -253,7 +253,40 @@
 
 @section('javascript')
     <script>
+        function tinymceStart() {
+            tinymce.init({
+                menubar: false,
+                selector:'textarea.richTextBox',
+                skin: 'voyager',
+                min_height: 150,
+                resize: 'vertical',
+                plugins: 'link, image, code, youtube, giphy, table, textcolor, lists',
+                extended_valid_elements : 'input[id|name|value|type|class|style|required|placeholder|autocomplete|onclick]',
+                file_browser_callback: function(field_name, url, type, win) {
+                    if(type =='image'){
+                        $('#upload_file').trigger('click');
+                    }
+                },
+                toolbar: 'styleselect bold italic underline | forecolor backcolor | alignleft aligncenter alignright | bullist numlist outdent indent | link image table youtube giphy | code',
+                convert_urls: false,
+                image_caption: true,
+                image_title: true,
+                init_instance_callback: function (editor) {
+                    if (typeof tinymce_init_callback !== "undefined") {
+                        tinymce_init_callback(editor);
+                    }
+                    editor.on('Change', function (e) {
+                        $('#'+e.target.id).closest('.question-con').trigger('change');
+                  });
+                }
+            });
+        }
+        tinymceStart();
 
+    </script>
+    <script>
+
+        var questionCounter = {{ isset($questions) ? $questions->count() : 0 }};
         var questions = [];
         var removeQuestions = [];
         var removeOptions = [];
@@ -377,7 +410,7 @@
                     </div>
                     <div class="form-group">
                         <label for="message">Förklaring</label>
-                        <textarea class="form-control message" name="message" id="" rows="3"></textarea>
+                        <textarea class="richTextBox form-control message" name="message" id="message${questionCounter}" rows="3"></textarea>
                     </div>
 
                     <!-- Options -->
@@ -397,11 +430,13 @@
                     </div>
                 </div>
             `;
+            questionCounter++;
             console.log($(this).parent().prev());
             $(this).parent().prev().append(optionHtml);
             newQuestionCounter++;
             questionNumber();
-
+            tinymceStart();
+            //tinymce.EditorManager.execCommand('mceAddEditor', true, "textarea.richTextBox");
         });
 
         // Remove Option
@@ -423,11 +458,11 @@
             var optionHtml = `
                 <div class="row option-con">
                     <input type="hidden" name="option_id">
-                    <div class="form-group col-lg-10">
+                    <div class="form-group col-lg-10 col-md-10 col-sm-10 col-xs-10">
                         <label for="">Svarsalternativ</label>
                         <input id="asd" required type="text" class="form-control option" name="option" placeholder="Fråga" value="">
                     </div>
-                    <div class="form-group col-lg-2">
+                    <div class="form-group col-lg-2 col-md-2 col-sm-2 col-xs-2">
                         <br>
                         <input type="checkbox" name="correct" class="toggleswitch correct new-correct">
                         <span style="margin-left: 10px;" class="btn btn-danger remove-option"><span class="icon voyager-trash"></span></span>
@@ -462,7 +497,7 @@
 
         function update(element/* question-con */) {
             
-            console.log('updated');
+            var messageId = $(element).find('textarea').attr('id');
             // Gather data
             var file = $(element).find('.image')[0].files[0];
             prepareImage(file, function(image) {
@@ -481,7 +516,7 @@
                         question: $(element).find('.question').val(),
                         image: image.result,
                         imageExtension: image.fileExtension,
-                        message: $(element).find('.message').val(),
+                        message: tinymce.get(messageId).getContent(),
                         options: []
                     };
                 } else {
@@ -491,7 +526,7 @@
                         question: $(element).find('.question').val(),
                         image: undefined,
                         imageExtension: undefined,
-                        message: $(element).find('.message').val(),
+                        message: tinymce.get(messageId).getContent(),
                         options: []
                     };
                 }
