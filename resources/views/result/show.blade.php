@@ -83,7 +83,9 @@
 										@endforeach
 									</div>
 									<h4><b>Förklaring</b></h4>
-									<p class="explanation" unselectable="on">{!! $question->message !!}</p>
+									<div id="unselectable" class="explanation" unselectable="on">
+										{!! $question->message !!}
+									</div>
 								</div>
 							</div>
 						</div>
@@ -102,4 +104,20 @@
 	@endif
 </div>
 
+@stop
+
+@section('javascript')
+<script>
+	function makeUnselectable(node) {
+		if (node.nodeType == 1) {
+			node.setAttribute("unselectable", "on");
+		}
+		var child = node.firstChild;
+		while (child) {
+			makeUnselectable(child);
+			child = child.nextSibling;
+		}
+	}
+	makeUnselectable(document.getElementById("unselectable"));
+</script>
 @stop
