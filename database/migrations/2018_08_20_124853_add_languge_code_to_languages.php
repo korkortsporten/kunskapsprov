@@ -14,7 +14,7 @@ class AddLangugeCodeToLanguages extends Migration
     public function up()
     {
         Schema::table('languages', function($table) {
-            $table->string('code')->unique();
+            //$table->string('code')->unique();
         });
     }
 
@@ -26,7 +26,7 @@ class AddLangugeCodeToLanguages extends Migration
     public function down()
     {
         Schema::table('languages', function($table) {
-            $table->dropColumn('code');
+            //$table->dropColumn('code');
         });
     }
 }
