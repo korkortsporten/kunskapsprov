@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="form-group">
-            <label for="">Kortinformation</label>
+            <label for="">{{label}}</label>
             <div id="card-element" hidePostalCode="true">
                 <!-- A Stripe Element will be inserted here. -->
             </div>
@@ -14,7 +14,8 @@
 <script>
     export default {
         props: {
-            stripeKey: String
+            stripeKey: String,
+            label: String
         },
         mounted() {
             this.setUp();

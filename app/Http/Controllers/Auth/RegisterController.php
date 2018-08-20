@@ -73,6 +73,8 @@ class RegisterController extends Controller
         $user->password = Hash::make($request->password);
         $user->end = $end;
         $user->paygate = $code->paygate;
+        $user->stripe_payment_id = $code->stripe_payment_id;
+        $user->language = $code->language;
         $user->save();
 
         $code->active = 0;

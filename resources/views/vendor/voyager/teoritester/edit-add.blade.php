@@ -166,7 +166,7 @@
                                 </div>
                             </div>
                             <div class="message-box alert alert-danger">
-                                <p>Verkar inte som du har fyllt i alla fält</p>
+                                <p>Verkar inte som du har fyllt i alla fält korrekt</p>
                             </div>
                         </div>
                     </form>
@@ -567,18 +567,15 @@
                 return false;
             }
 
-            if(!quizId) {
-                slugValid = true;
-                return true;
-            }
-
             $.ajax({
                 url: '{{ route('destroy.validate.slug') }}',
                 method: 'POST',
                 data: slugData
             }).done(function(response) {
+                console.log(response);
                 slugValid = true;
             }).fail( function(err) {
+                console.log(err);
                 slugValid = false;
             });
             return true;

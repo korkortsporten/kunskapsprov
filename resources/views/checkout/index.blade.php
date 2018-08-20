@@ -7,14 +7,21 @@
 @if(setting('site.checkout'))
 <div class="row justify-content-lg-center">
 	<div class="col-lg-6">
-		<form id="payment-form" action="{{ route('checkout.purchase') }}" method="post" class="row">
+		<form id="payment-form" action="{{ route('checkout.purchase') }}" method="post" class="row justify-content-center">
 			@csrf
 			<input name="plan_id" type="hidden" value="{{ $plan->id }}">
+			<div class="col-lg-6 col-md-6 col-sm-6 text-center">
+				<div class="card card-border">
+					<img height="150px" src="/storage/{{ $plan->language->image }}" alt="{{ $plan->language->language }}">
+				</div>
+			</div>
 			<div class="col-lg-12 text-center checkout-section">
 				<div class="card card-border">
 					<div class="card-content">
-						<h3>{{ $plan->expiration }} Dagar</h3>
+						<h3>{{ $plan->expiration }} {{ $plan->days_text }}</h3>
 						<h4 class="price">{{ $plan->price }} Kr</h4>
+						<hr>
+						<div>{!! $plan->description !!}</div>
 					</div>
 				</div>
 				@if ($errors->has('plan_id'))
@@ -24,7 +31,7 @@
 				@endif
 			</div>
 			<div class="col-lg-12 text-center checkout-section">
-				<h3 class="title-small">Vill du att kontot ska aktiveras nu eller vill du få en aktiveringskod?</h3>
+				<h3 class="title-small">{{ $plan->account_or_code_text }}</h3>
 				<div class="row">
 					@if ($errors->has('plan_option'))
 						<div class="col-12">
@@ -43,11 +50,11 @@
 							   {{ old('plan_option') != 'code' ? 'checked="checked"' : '' }}>
 						<label for="account" class="card plan-option-label">
 							<div class="card-content">
-								<h3 class="plan-option">Konto</h3>
+								<h3 class="plan-option">{{ $plan->account_text }}</h3>
 							</div>
 						</label>
 						<p>
-							Kontot med dina {{ $plan->expiration }} dagar aktiveras när köpet genomförs och inloggningsuppgifter kommer att skickas till den angiva e-postadressen.
+							{!! $plan->code_description_text !!}
 						</p>
 						<br><br>
 					</div>
@@ -60,21 +67,21 @@
 							   {{ old('plan_option') == 'code' ? 'checked="checked"' : '' }}>
 						<label for="code" class="card plan-option-label">
 							<div class="card-content">
-								<h3 class="plan-option">Kod</h3>
+								<h3 class="plan-option">{{ $plan->code_text }}</h3>
 							</div>
 						</label>
 						<p>
-							Med aktiveringskoden kan du välja när du vill aktivera din {{ $plan->expiration }}-dagarsperiod. Aktiveringskoden kommer skickas till den angivna e-postadressen.
+							{!! $plan->account_description_text !!}
 						</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-lg-12 text-center checkout-section">
-		        <h3 class="title-small">Betalning</h3>
+		        <h3 class="title-small">{{ $plan->payment_text }}</h3>
 		        <div class="card">
 		            <div class="card-content text-left">
 		                <div class="form-group">
-		                    <label for="">e-postaddress</label>
+		                    <label for="">{{ $plan->email_text }}</label>
 		                    <input required class="form-control" type="email" name="email" value="{{ old('email') }}">
 		                    @if ($errors->has('email'))
 			                    <span class="text-danger">
@@ -83,10 +90,10 @@
 		                    @endif
 		                </div>
 		                <div class="form-group">
-		                    <label for="">Bekräfta e-postadress</label>
+		                    <label for="">{{ $plan->confirm_email_text }}</label>
 		                    <input autocomplete="off" required class="form-control" type="email" name="email_confirmation">
 		                </div>
-		                <payment stripe-key="{{ setting('site.stripe_public_key') }}"></payment>
+		                <payment stripe-key="{{ setting('site.stripe_public_key') }}" label="{{ $plan->card_number_text }}"></payment>
 		                @if ( session()->has('cardError') )
 							<span class="text-danger">
 								<strong>{{ session()->get('cardError') }}</strong>
@@ -99,14 +106,14 @@
 						@endif
 						<div class="form-group">
 				            <input required id="accept" name="accept" type="checkbox">
-				            <label for="accept">Jag godkänner <a href="/villkor">Villkoren</a><br> </label>
+				            <label for="accept">{!! $plan->accept_terms_text !!}</label>
 				            @if ($errors->has('accept'))
 								<span class="text-danger">
 									<strong>{{ $errors->first('accept') }}</strong>
 								</span>
 							@endif
 				        </div>
-		                <input id="complete-order" class="btn btn-block btn-gradient" type="submit" value="BETALA">
+		                <input id="complete-order" class="btn btn-block btn-gradient" type="submit" value="{{ $plan->payment_button_text }}">
 		            </div>
 		        </div>
 		    </div>

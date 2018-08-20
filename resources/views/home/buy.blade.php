@@ -26,20 +26,45 @@
 		<hr>
 		<h2 class="title">Köp tillgång till teoritester</h2>
 	</div>
-	@foreach($plans as $plan)
-		<div class="col-lg-3 col-md-6 text-center">
-			<div class="card">
-				<div class="card-content">
-					<div class="card-title">
-						{{ $plan->expiration }} Dagar
+</div>
+<div class="row justify-content-center">
+	<div class="col-12 text-center">
+		<h3>Välj språk</h3>
+	</div>
+	@foreach($languages as $language)
+		<div class="col-lg-3 col-md-4 col-sm-6 col-6">
+			<a href="{{ route('buy', ['language' => $language->id]) }}">
+				<div class="language {{ request()->get('language') == $language->id ? 'active' : '' }}">
+					<div class="image">
+						<img src="/storage/{{ $language->image }}" alt="{{ $language->language }}">
 					</div>
-					<h2>{{ $plan->price }} Kr</h2>
-					<p>{{ $plan->description }}</p>
-					<a href="{{ route('checkout.index', $plan->slug) }}" class="btn btn-block btn-gradient">KÖP</a>
 				</div>
-			</div>
+			</a>
 		</div>
 	@endforeach
 </div>
+@if(request()->get('language'))
+	<div class="row justify-content-center">
+		<div class="col-12 text-center">
+			<h3>Välj packet</h3>
+		</div>
+		@forelse($plans as $plan)
+			<div class="col-lg-3 col-md-6 text-center">
+				<div class="card">
+					<div class="card-content">
+						<div class="card-title">
+							{{ $plan->expiration }} {{ $plan->days_text }}
+						</div>
+						<h2>{{ $plan->price }} Kr</h2>
+						<p>{!! $plan->description !!}</p>
+						<a href="{{ route('checkout.index', $plan->slug) }}" class="btn btn-block btn-gradient">KÖP</a>
+					</div>
+				</div>
+			</div>
+		@empty
+		<h4>Hittade inga packet för det valda språket</h4>
+		@endforelse
+	</div>
+@endif
 
 @stop

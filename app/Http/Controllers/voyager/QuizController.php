@@ -35,9 +35,16 @@ class QuizController extends VoyagerBaseController
 
     public function validateSlug(Request $request)
     {
-        $valid = $request->validate([
-            'slug' => 'unique:quiz,slug,'.$request->id
-        ]);
+        if($request->id) {
+            $valid = $request->validate([
+                'slug' => 'unique:quiz,slug,'.$request->id
+            ]);
+        } else {
+            $valid = $request->validate([
+                'slug' => 'unique:quiz,slug'
+            ]);
+        }
+        
 
         return response('valid', 200);
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Language;
 use App\Plan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -41,7 +42,9 @@ class HomeController extends Controller
 
     public function buy()
     {
-        $plans = Plan::all();
-        return view('home.buy')->withPlans($plans);
+        $languageId = request()->get('language');
+        $plans = Plan::where('language_id', $languageId)->get();
+        $languages = Language::all();
+        return view('home.buy')->withPlans($plans)->withLanguages($languages);
     }
 }

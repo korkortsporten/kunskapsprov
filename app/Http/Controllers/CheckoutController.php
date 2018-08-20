@@ -91,6 +91,8 @@ class CheckoutController extends Controller
                 $user->password = Hash::make($generatedPassword);
                 $user->end = $end;
                 $user->paygate = 'stripe';
+                $user->stripe_payment_id = $charge->id;
+                $user->language = $plan->language->code;
                 $user->save();
 
                 $user->passwordClear = $generatedPassword;
@@ -105,7 +107,9 @@ class CheckoutController extends Controller
                 $code->plan_id = $plan->id;
                 $code->expiration = $days;
                 $code->paygate = 'stripe';
+                $code->stripe_payment_id = $charge->id;
                 $code->code = $generatedCode;
+                $code->language = $plan->language->code;
                 $code->save();
             }
             $order = ['account' => $user, 'code' => $code, 'days' => $days];
@@ -129,8 +133,6 @@ class CheckoutController extends Controller
             $request->session()->flash('cardError', 'Våran betalningstjänst kan inte genomföra betalningen just nu. Försök igen om några minuter');
             return back()->withInput();
         } catch (\Stripe\Error\Authentication $e) {
-            // Authentication with Stripe's API failed
-            // (maybe you changed API keys recently)
 
             // Send email to admin
             $adminEmail = setting('site.email');

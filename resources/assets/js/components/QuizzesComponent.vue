@@ -19,7 +19,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-12">
+            <!-- <div class="col-12">
                 <h3>Välj språk</h3>
                 <hr>
             </div>
@@ -32,15 +32,15 @@
             </div>
             <div v-if="!languages.length" class="col-sm-12">
                 <h4>Hittade inga teoritester</h4>
-            </div>
+            </div> -->
         </div>
-        <div v-if="!loading && languages.length" class="row">
+        <div v-if="!loading" class="row">
             <div class="col-lg-12">
                 <br>
                 <h3 id="teoritester">Teoritester</h3>
                 <hr>
             </div>
-            <div v-if="quiz.question_count" v-for="quiz in showQuizzes()" class="col-lg-4 col-md-6">
+            <div v-if="quizzes.length" v-for="quiz in quizzes" class="col-lg-4 col-md-6">
                 <a>
                     <div v-on:click="startQuiz(quiz)" class="card card-primary card-clickable">
                         <div class="card-content">
@@ -57,8 +57,8 @@
                     </div>
                 </a>
             </div>
-            <div class="col-lg-12" v-if="!showQuizzes().length">
-                <h4>Hittade inga teoritester på {{ selectedLanguage() }}</h4>
+            <div v-if="!quizzes.length" class="col-lg-12">
+                <h4>Hittade inga teoritester</h4>
             </div>
         </div>
         <div class="modal fade" id="resumequiz" tabindex="-1" role="dialog" aria-labelledby="resumequiz" aria-hidden="true">
@@ -122,48 +122,48 @@
                 axios.get('/teoritester/get')
                 .then( (response) => {
                     console.log(response);
-                    if(!response.data.languages.length) {
+                    if(!response.data.quizzes.length) {
                         this.loading = false;
-                        this.languages = [];
+                        this.quizzes = [];
                         return;
                     };
                     this.startedQuizzes = response.data.startedQuizzes;
-                    this.languages = response.data.languages;
-                    this.setActive(0);
+                    //this.languages = response.data.languages;
+                    this.quizzes = response.data.quizzes;
+                    //this.setActive(0);
                     this.loading = false;
-                    console.log(this.languages);
                 })
                 .catch( (error) => {
                     console.log(error);
                     this.loading = false;
                 });
             },
-            setActive(index) {
-                for(let i = 0; i < this.languages.length; i++) {
-                    if(this.languages[i].active === undefined) {
-                        Vue.set(this.languages[i], 'active', false);
-                    }
-                    this.languages[i].active = false;
-                }
-                this.languages[index].active = true;
-            },
-            selectLanguage(index) {
-                this.setActive(index);
-                window.location.hash = '';
-                window.location.hash = '#teoritester';
-            },
-            selectedLanguage() {
-                return this.languages.filter( language => language.active)[0].language;
-            },
-            showQuizzes() {
-                return this.languages.filter( language => language.active)[0].quizzes;
-            },
+            // setActive(index) {
+            //     for(let i = 0; i < this.languages.length; i++) {
+            //         if(this.languages[i].active === undefined) {
+            //             Vue.set(this.languages[i], 'active', false);
+            //         }
+            //         this.languages[i].active = false;
+            //     }
+            //     this.languages[index].active = true;
+            // },
+            // selectLanguage(index) {
+            //     this.setActive(index);
+            //     window.location.hash = '';
+            //     window.location.hash = '#teoritester';
+            // },
+            // selectedLanguage() {
+            //     return this.languages.filter( language => language.active)[0].language;
+            // },
+            // showQuizzes() {
+            //     return this.languages.filter( language => language.active)[0].quizzes;
+            // },
         },
         data() {
             return {
-                languages: [],
                 loading: true,
                 startedQuizzes: [],
+                quizzes: [],
                 resume: {
                     title: '',
                     slug: '',
@@ -177,32 +177,5 @@
 <style scoped lang="scss">
 
 @import "../../sass/variables";
-
-.language {
-    width: 100%;
-    border-radius: 4px;
-    border: 1px solid $gray1;
-    overflow: hidden;
-    opacity: .2;
-    cursor: pointer;
-    margin-bottom: 30px;
-
-    &:hover {
-        opacity: .9;
-    }
-
-    .image {
-        position: relative;
-        width: 100%;
-
-        img {
-            width: 100%;
-        }
-    }
-}
-
-.active {
-    opacity: 1;
-}
 
 </style>

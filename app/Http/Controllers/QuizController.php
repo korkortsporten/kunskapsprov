@@ -34,7 +34,19 @@ class QuizController extends Controller
         $languages = Language::orderBy('updated_at', 'desc')->select('id', 'image', 'language')->with(['quizzes' => function($query) {
             $query->where('visible', 1);
         }, 'quizzes.questionCount' ])->get();
-        return response(['languages' => $languages, 'startedQuizzes' => $startedQuizzes], 200);
+
+        if(Auth::user()->language) {
+            $language = Language::where('code', Auth::user()->language)->first();
+            if($language->quizzes->count()) {
+                $quizzes = Quiz::where('language_id', $language->id)->where('visible', 1)->with('questionCount')->get();
+            } else {
+                $quizzes = [];
+            }
+        } else {
+            $quizzes = Quiz::where('visible', 1)->with('questionCount')->get();
+        }
+        
+        return response(['quizzes' => $quizzes, 'startedQuizzes' => $startedQuizzes], 200);
     }
 
     public function start( Request $request )
