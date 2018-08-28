@@ -9,30 +9,21 @@ use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-    public function __construct()
-    {
-        //$this->middleware('auth');
-    }
-
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index()
     {
         if(Auth::check()) {
             return redirect(route('quiz.index'));
         }
-        return redirect(route('buy'));
-        
-        $plans = Plan::all();
-        return view('home.index')->withPlans($plans);
+
+        $home = new \stdClass;
+        $home->image = setting('hem.image');
+        $home->text = setting('hem.content');
+        $home->title = setting('hem.title');
+        $home->desc = setting('hem.desc');
+        $home->primaryButton = setting('hem.primaryButton');
+        $home->secondButton = setting('hem.secondButton');
+
+        return view('home.index')->withHome($home);
     }
 
     public function privacyPolicy()

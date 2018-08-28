@@ -27,9 +27,20 @@
         <nav>
             <div class="container">
                 @guest
-                <ul class="d-none d-md-block">
+                <ul class="{{ Voyager::image(setting('site.logo')) ? 'has-image' : '' }} d-none d-md-block">
+                    @if(Voyager::image(setting('site.logo')))
+                        <a href="{{ route('index') }}">
+                            <li>
+                                <img class="nav-img" src="{{ Voyager::image(setting('site.logo')) }}" alt="">
+                            </li>
+                        </a>
+                    @else
+                        <li>
+                            <a href="{{ route('index') }}">{{ setting('site.title', 'Körkortsporten') }}</a>
+                        </li>
+                    @endif
                     <li>
-                        <a href="{{ route('index') }}">{{ setting('site.title', 'Körkortsporten') }}</a>
+                        <a href="{{ route('index') }}">Hem</a>
                     </li>
                     <li class="nav-right">
                         <a href="{{ route('buy') }}">Köp / Aktivera</a>
@@ -45,10 +56,21 @@
                     <li v-on:click="menu1 = !menu1" class="nav-right">
                         <feather-menu class="icon"></feather-menu>
                     </li>
-                    <li>
-                        <a href="{{ route('index') }}">{{ setting('site.title', 'Körkortsporten') }}</a>
-                    </li>
+                    @if(Voyager::image(setting('site.logo')))
+                        <a href="{{ route('index') }}">
+                            <li>
+                                <img class="nav-img-small" src="{{ Voyager::image(setting('site.logo')) }}" alt="">
+                            </li>
+                        </a>
+                    @else
+                        <li>
+                            <a href="{{ route('index') }}">{{ setting('site.title', 'Körkortsporten') }}</a>
+                        </li>
+                    @endif
                     <div v-if="menu1" id="mobile-nav" class="mobile-nav">
+                        <li>
+                            <a href="{{ route('index') }}">Hem</a>
+                        </li>
                         <li>
                             <a href="{{ route('demo.index') }}">Demo</a>
                         </li>
@@ -63,7 +85,18 @@
 
                 @else
 
-                <ul class="d-none d-md-block">
+                <ul class="{{ Voyager::image(setting('site.logo')) ? 'has-image' : '' }} d-none d-md-block">
+                    @if(Voyager::image(setting('site.logo')))
+                        <a href="{{ route('index') }}">
+                            <li>
+                                <img class="nav-img" src="{{ Voyager::image(setting('site.logo')) }}" alt="">
+                            </li>
+                        </a>
+                    @else
+                        <li>
+                            <a href="{{ route('index') }}">{{ setting('site.title', 'Körkortsporten') }}</a>
+                        </li>
+                    @endif
                     <li>
                         <a href="{{ route('quiz.index') }}">Teoritester</a>
                     </li>
@@ -78,10 +111,21 @@
                     <li v-on:click="menu2 = !menu2" class="nav-right">
                         <feather-menu class="icon"></feather-menu>
                     </li>
-                    <li>
-                        <a href="{{ route('index') }}">{{ setting('site.title', 'Körkortsporten') }}</a>
-                    </li>
+                    @if(Voyager::image(setting('site.logo')))
+                        <a href="{{ route('index') }}">
+                            <li>
+                                <img class="nav-img-small" src="{{ Voyager::image(setting('site.logo')) }}" alt="">
+                            </li>
+                        </a>
+                    @else
+                        <li>
+                            <a href="{{ route('index') }}">{{ setting('site.title', 'Körkortsporten') }}</a>
+                        </li>
+                    @endif
                     <div v-if="menu2" id="mobile-nav" class="mobile-nav">
+                        <li>
+                            <a href="{{ route('index') }}">Hem</a>
+                        </li>
                         <li>
                             <a href="{{ route('quiz.index') }}">Teoritester</a>
                         </li>
@@ -96,6 +140,7 @@
                 @endguest
             </div>
         </nav>
+        
         @hasSection('pageTitle')
             <header>
                 <div class="container">
@@ -103,11 +148,15 @@
                 </div>
             </header>
         @endif
+
+        @yield('hero')
         <div class="container">
             <div class="page">
-                @yield('content')    
+                @yield('content') 
             </div>
         </div>
+        @yield('belowContent')
+
         <footer>
             <div class="container">
                 <div class="row">

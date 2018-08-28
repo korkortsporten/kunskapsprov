@@ -75,6 +75,61 @@ p,label {
 	font-size: 1rem;
 }
 
+// already code
+.already-code {
+	padding: 20px 0px;
+	background: $gray2;
+	border-bottom: 1px solid $gray1;
+}
+
+// Hero
+.hero {
+	position: relative;
+	padding: 130px 0px;
+	padding-top: 100px;
+	background-image: url('/storage/1.jpg');
+	background-position: center center;
+	background-size: cover;
+	border-bottom: 1px solid $gray1;
+
+	* {
+		color: #FFF !important;
+	}
+
+	&:after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		right: 0;
+		background: rgba(#000, .5);
+	}
+
+	.content {
+		position: relative;
+		z-index: 1;
+
+		.title {
+			font-size: 3em;
+			margin-bottom: 10px;
+			text-shadow: 0px 0px 10px rgba(#000, .3);
+		}
+
+		.desc {
+			color: $text4 !important;
+			text-shadow: 0px 0px 10px rgba(#000, .3);
+			font-size: 1.1em;
+			margin-bottom: 20px;
+			max-width: 900px;
+		}
+	}
+}
+
+.buy-section {
+	margin-bottom: 20px;
+}
+
 .flag {
 	position: absolute;
 	top: 50%;
@@ -103,6 +158,17 @@ nav {
 		list-style: none;
 		padding: 0px;
 		margin: 0px;
+
+		.nav-img {
+			height: 76px;
+    		padding: 8px 0px;
+    		margin-right: 20px;
+		}
+
+		.nav-img-small {
+			height: 50px;
+			padding: 4px 0px;
+		}
 
 		.mobile-nav {
 			width: 100%;
@@ -162,6 +228,12 @@ nav {
 
 		.nav-right {
 			float: right;
+		}
+	}
+
+	.has-image {
+		li a {
+			margin-top: 25px !important;
 		}
 	}
 }

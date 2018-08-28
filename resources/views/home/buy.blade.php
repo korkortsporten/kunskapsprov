@@ -13,23 +13,18 @@
 	</div>
 </div>
 @endif
-<div class="row">
-	<div class="col-12 text-center">
-		<h2 class="title">Har du redan en aktiveringskod?</h2>
-	</div>
-	<div class="col-12 text-center">
-		<a href="{{ route('activate') }}" class="btn btn-gradient">Aktivera konto</a>
-	</div>
-</div>
+
 <div class="row justify-content-center">
 	<div class="col-12 text-center">
-		<hr>
-		<h2 class="title">Köp tillgång till teoritester</h2>
+		<h1 class="title">Köp tillgång till teoritester</h1>
 	</div>
 </div>
+
 <div class="row justify-content-center">
 	<div class="col-12 text-center">
-		<h3>Välj språk</h3>
+		<div class="buy-section">
+			<h3>Välj språk</h3>
+		</div>
 	</div>
 	@foreach($languages as $language)
 		<div class="col-lg-3 col-md-4 col-sm-6 col-6">
@@ -43,6 +38,7 @@
 		</div>
 	@endforeach
 </div>
+
 @if(request()->get('language'))
 	<div class="row justify-content-center">
 		<div class="col-12 text-center">
@@ -68,3 +64,20 @@
 @endif
 
 @stop
+
+@section('hero')
+
+<div class="already-code">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 text-center">
+				<h2 class="title">Har du redan en aktiveringskod?</h2>
+			</div>
+			<div class="col-12 text-center">
+				<a href="{{ route('activate') }}" class="btn btn-gradient">Aktivera konto</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+@endsection
