@@ -38,4 +38,9 @@ class HomeController extends Controller
         $languages = Language::all();
         return view('home.buy')->withPlans($plans)->withLanguages($languages);
     }
+
+    public function contact()
+    {
+        return view('home.contact');
+    }
 }

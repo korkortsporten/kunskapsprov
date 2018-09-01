@@ -95,10 +95,10 @@
                 </div>
                 <div class="row">
                     <div class="col-12">
-                        <button :disabled="loading || !questionIndex" v-on:click="previousQuestion()" class="btn btn-alt"><feather-chevron-left class="btn-icon btn-icon-left"></feather-chevron-left>Föregående fråga
+                        <button :disabled="loading || !questionIndex" v-on:click="previousQuestion()" class="btn btn-alt"><feather-chevron-left class="btn-icon btn-icon-left"></feather-chevron-left>
                             <div v-show="loading" class="loading"><i class="icon" data-feather="loader"></i></div>
                         </button>
-                        <button :disabled="loading || !(questionIndex < questions.length - 1)" v-on:click="nextQuestion()" class="btn btn-alt">Nästa fråga
+                        <button :disabled="loading || !(questionIndex < questions.length - 1)" v-on:click="nextQuestion()" class="btn btn-alt">
                             <feather-chevron-right class="btn-icon btn-icon-right"></feather-chevron-right>
                             <div v-show="loading" class="loading"><i class="icon" data-feather="loader"></i></div>
                         </button>
