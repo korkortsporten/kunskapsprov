@@ -39,6 +39,14 @@ hr {
 	margin: 20px 0px;
 }
 
+.color-white {
+	color: #FFF;
+
+	* {
+		color: #FFF;
+	}
+}
+
 body {
 	font-family: 'Roboto', sans-serif !important;
 	background: #FFF;
@@ -87,9 +95,9 @@ p,label {
 	position: relative;
 	padding: 130px 0px;
 	padding-top: 100px;
-	background-image: url('/storage/1.jpg');
 	background-position: center center;
 	background-size: cover;
+	background-repeat: no-repeat;
 	border-bottom: 1px solid $gray1;
 
 	* {

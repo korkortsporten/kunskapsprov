@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Language;
+use App\Mail\Contact;
 use App\Plan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 class HomeController extends Controller
 {
@@ -42,5 +44,21 @@ class HomeController extends Controller
     public function contact()
     {
         return view('home.contact');
+    }
+
+    public function contactPost(Request $request)
+    {
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email',
+            'subject' => 'required',
+            'message' => 'required',
+        ]);
+
+        $data = $request->all();
+
+        Mail::to(setting('site.email'))->send(new Contact($data));
+
+        return redirect(route('contact'))->with('success', 'Skickat');
     }
 }

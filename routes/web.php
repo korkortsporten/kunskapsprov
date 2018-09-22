@@ -47,6 +47,7 @@ Route::get('/aktivera', 'Auth\RegisterController@activate')->name('activate');
 Route::post('/aktivera', 'Auth\RegisterController@activateSubmit')->name('activate.submit');
 Route::get('/kop', 'HomeController@buy')->name('buy');
 Route::get('/kontakt', 'HomeController@contact')->name('contact');
+Route::post('/kontakt', 'HomeController@contactPost')->name('contact.post');
 
 Route::middleware(['auth', 'QuizAccess'])->prefix('konto')->group(function () {
     Route::get('/', 'UserController@index')->name('account.index');

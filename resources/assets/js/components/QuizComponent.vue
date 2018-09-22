@@ -137,7 +137,7 @@
                  <div class="modal-body">
                     Är du säker på att du vill avsluta testet?
                     <div v-if="!loading">
-                        Du har svarat på <b>{{ answeredCount }}</b> av <b>{{ questions.length }}</b> frågor
+                        Du har svarat på <b>{{ answeredCount }}</b> av <b>{{ questions.length }}</b> frågor och markerat <b>{{ markCount }}</b>
                     </div>
                  </div>
                  <div class="modal-footer">
@@ -183,10 +183,14 @@
                     }
                 }
                 return count;
-            }
+            },
+            markCount() {
+                return this.marks.filter( m => m).length;
+            },
         },
         methods: {
             endTestConfirm() {
+                console.log(this.marks);
                 $('#quit').modal('show');
             },
             progress() {
