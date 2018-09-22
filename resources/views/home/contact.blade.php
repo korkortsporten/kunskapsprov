@@ -26,7 +26,7 @@
 			<input class="form-control {{ $errors->has('email') ? 'is-invalid' : '' }}" type="email" name="email" value="{{ old('email') }}" >
 		</div>
 		<div class="col-sm-12 form-group">
-			<label for="subject">Subject</label>
+			<label for="subject">Ämne</label>
 			<input class="form-control {{ $errors->has('subject') ? 'is-invalid' : '' }}" type="text" name="subject" value="{{ old('subject') }}" >
 		</div>
 		<div class="col-sm-12 form-group">
