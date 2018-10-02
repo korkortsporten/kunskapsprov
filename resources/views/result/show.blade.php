@@ -12,22 +12,32 @@
 			<div class="card-content">
 				@if($result->correctCount() >= $result->quiz->approved)
 				<feather-check class="result-icon" stroke-width="1"></feather-check>
-				<p class="card-title">Godkänd</p>
+				<p class="card-title">{{ $language->getString('approved', 'Godkänd') }}</p>
 				@else
 				<feather-x class="result-icon" stroke-width="1"></feather-x>
-				<p class="card-title">Inte godkänd</p>
+				<p class="card-title">{{ $language->getString('notApproved', 'Inte godkänd') }}</p>
 				@endif
 			</div>
 		</div>
 		@if($result->quiz->approved)
 			<div class="col-12 text-center">
-				<p><b>Du behöver {{ $result->quiz->approved }} rätt för att bli godkänd</b></p>
+				<p>
+					<b>
+						{{ $language->getString('youNeed', 'Du behöver') }} {{ $result->quiz->approved }} {{ $language->getString('correctQuantityForBeingApproved', 'rätt för att bli godkänd') }}
+					</b>
+				</p>
 			</div>
 		@endif
 	@endif
 	<div class="col-12">
 		<div class="show">
-			<h4 class="progress-text"><b>{{ $result->correctCount() }}</b> rätt av <b>{{ $result->quiz->questions->count() }}</b> frågor</h4>
+			<h4 class="progress-text">
+				<b>{{ $result->correctCount() }}</b> 
+				{{ $language->getString('correct', 'rätt') }} 
+				{{ $language->getString('of', 'av') }} 
+				<b>{{ $result->quiz->questions->count() }}</b> 
+				{{ $language->getString('questions', 'frågor') }}
+			</h4>
 			<div class="progress">
 				<div class="bar" style="width: {{ ( $result->correctCount() / $result->quiz->questions->count() ) * 100 }}%"></div>
 				<div class="bar incorrect" style="width: {{ ( $result->incorrectCount() / $result->quiz->questions->count() ) * 100 }}%"></div>
@@ -39,14 +49,17 @@
 		@if($result->quiz->time)
 			<h4>
 				<feather-clock class="result-info-icon"></feather-clock> 
-				Du använde {{ ($result->quiz->time / 60) - gmdate("i", $result->time) }} av {{ ($result->quiz->time / 60) }} minuter
+				{{ $language->getString('youUsed', 'Du använde') }} {{ ($result->quiz->time / 60) - gmdate("i", $result->time) }} 
+				{{ $language->getString('of', 'av') }} 
+				{{ ($result->quiz->time / 60) }} 
+				{{ $language->getString('minutes', 'minuter') }}
 			</h4>
 		@endif
 		<h4><feather-calendar class="result-info-icon"></feather-calendar> {{ date("d-m-Y", strtotime($result->updated_at)) }}</h4>
 		<br>
 	</div>
 	<div class="col-lg-12">
-		<h2>Alla frågor</h2>
+		<h2>{{ $language->getString('allQuestions', 'Alla frågor') }}</h2>
 		<div class="card">
 			@foreach($result->quiz->questions as $i => $question)
 				@php
@@ -54,7 +67,7 @@
 				@endphp
 				<div class="card-section {{ isset($answerIndex) && isset($result->answers[$answerIndex]->option) ? ($result->answers[$answerIndex]->option->correct ? 'answer-correct' : 'answer-wrong') : '' }}">
 					<div class="card-content card-open-trigger" data-toggle="collapse" href="#collapse{{ $i }}">
-						<p class="card-title-small">Fråga {{ $i + 1 }}</p>
+						<p class="card-title-small">{{ $language->getString('question', 'Fråga') }} {{ $i + 1 }}</p>
 						@if(isset($answerIndex))
 						{!! $result->answers[$answerIndex]->marked ? '<feather-flag class="flag"></feather-flag>' : '' !!}
 						@endif
@@ -82,7 +95,7 @@
 											</div>
 										@endforeach
 									</div>
-									<h4><b>Förklaring</b></h4>
+									<h4><b>{{ $language->getString('explanation', 'Förklaring') }}</b></h4>
 									<div id="unselectable" class="explanation" unselectable="on">
 										{!! $question->message !!}
 									</div>
@@ -98,7 +111,7 @@
 		<div class="col-12">
 			<form action="{{ route('result.destroy', $result->id) }}" method="POST">
 				@csrf
-				<button class="btn btn-danger">Ta bort resultat</button>
+				<button class="btn btn-danger">{{ $language->getString('removeResult', 'Ta bort resultat') }}</button>
 			</form>
 		</div>
 	@endif

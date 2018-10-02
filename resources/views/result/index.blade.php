@@ -8,6 +8,9 @@
 
 <div class="row">
 	@forelse($results as $result)
+		@php
+		$language = $result->quiz->language;
+		@endphp
 		<div class="col-lg-6 col-md-6">
 			<a href="{{ route('result.show', $result->id) }}">
 				<div class="result card card-primary card-clickable">
@@ -16,8 +19,8 @@
 						<div class="row">
 							<div class="col-lg-12">
 								<p class="card-small-info">
-									<b>{{ $result->correctCount() }}</b> rätt av
-									<b>{{ $result->quiz->questions->count() }}</b> frågor
+									<b>{{ $result->correctCount() }}</b> {{ $language->getString('correct', 'rätt') }} {{ $language->getString('of', 'av') }}
+									<b>{{ $result->quiz->questions->count() }}</b> {{ $language->getString('questions', 'frågor') }}
 								</p>
 							</div>
 						</div>

@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Voyager;
 
 //use App\Plan;
-use App\User;
 use App\Code;
 use App\Language;
+use App\Translation;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use TCG\Voyager\Database\Schema\SchemaManager;
@@ -204,7 +205,71 @@ class LanguagesController extends VoyagerBaseController
             $view = "voyager::$slug.edit-add";
         }
 
-        return Voyager::view($view, compact('dataType', 'dataTypeContent', 'isModelTranslatable'));
+        
+        $translationsQuiz = new \stdClass();
+        $translationsQuiz->title = "Översättningar - teoritester";
+        $translationsQuiz->fields = [
+            ["field" => "resumeTest", "label" => "Återuppta test", "value" => ""],
+            ["field" => "resumeTestMessage", "label" => "Återuppta test meddelande", "value" => "", "input" => "richTextArea"],
+            ["field" => "newTest", "label" => "Nytt test", "value" => ""],
+            ["field" => "markquestion", "label" => "Markera fråga", "value" => ""],
+            ["field" => "currentQuestion", "label" => "Nuvarande fråga", "value" => ""],
+            ["field" => "answered", "label" => "Svarad", "value" => ""],
+            ["field" => "marked", "label" => "Markerad", "value" => ""],
+            ["field" => "overview", "label" => "Översikt", "value" => ""],
+            ["field" => "endTest", "label" => "Slutför test", "value" => ""],
+            ["field" => "close", "label" => "Stäng", "value" => ""],
+            ["field" => "sureEndTest", "label" => "Är du säker på att du vill avsluta testet?", "value" => ""],
+            ["field" => "timeEnded", "label" => "Tiden tog slut", "value" => ""],
+            ["field" => "testDone", "label" => "Test klart", "value" => ""],
+            ["field" => "testDoneMessage", "label" => "Test klart meddelande", "value" => ""],
+            ["field" => "showResult", "label" => "Visa resultat", "value" => ""],
+            ["field" => "backToQuizzes", "label" => "Tillbaks till teoritester", "value" => ""],
+            ["field" => "youHaveAnswered", "label" => "Du har svarat på", "value" => ""],
+            ["field" => "questionsAndMarked", "label" => "Frågor och markerat", "value" => ""],
+        ];
+
+        $translationsResult = new \stdClass();
+        $translationsResult->title = "Översättningar - resultat";
+        $translationsResult->fields = [
+            ["field" => "approved", "label" => "Godkänd", "value" => ""],
+            ["field" => "notApproved", "label" => "Inte Godkänd", "value" => ""],
+            ["field" => "youNeed", "label" => "Du behöver", "value" => ""],
+            ["field" => "correctQuantityForBeingApproved", "label" => "Rätt för att bli godkänd", "value" => ""],
+            ["field" => "correct", "label" => "Rätt", "value" => ""],
+            ["field" => "questions", "label" => "Frågor", "value" => ""],
+            ["field" => "minutes", "label" => "Minuter", "value" => ""],
+            ["field" => "explanation", "label" => "Förklaring", "value" => ""],
+            ["field" => "youUsed", "label" => "Du använde", "value" => ""],
+            ["field" => "removeResult", "label" => "Ta bort resultat", "value" => ""],
+        ];
+
+        $translationsShared = new \stdClass();
+        $translationsShared->title = "Översättningar - delat";
+        $translationsShared->fields = [
+            ["field" => "of", "label" => "Av", "value" => ""],
+            ["field" => "allQuestions", "label" => "Alla frågor", "value" => ""],
+            ["field" => "question", "label" => "Fråga", "value" => ""],
+        ];
+
+        $arrays = [
+            $translationsQuiz,
+            $translationsResult,
+            $translationsShared,
+        ];
+
+        $translations = Translation::where('foreign_key', $id)->get();
+        foreach($translations as $i => $translation) {
+            foreach($arrays as $j => $array) {
+                foreach($array->fields as $k => $field) {
+                    if($field['field'] == $translation->column_name) {
+                        $arrays[$j]->fields[$k]['value'] = $translation->value;
+                    }
+                }
+            }
+        }
+
+        return Voyager::view($view, compact('dataType', 'dataTypeContent', 'isModelTranslatable', 'arrays'));
     }
 
     // POST BR(E)AD
@@ -232,6 +297,26 @@ class LanguagesController extends VoyagerBaseController
 
         if (!$request->ajax()) {
 
+            foreach ($request->translations as $key => $translation) {
+                $newTranslation = Translation::where('foreign_key', $id)->where('column_name', $key)->first();
+                if($newTranslation) {
+                    $newTranslation->table_name = 1;
+                    $newTranslation->column_name = $key;
+                    $newTranslation->locale = $request->code;
+                    $newTranslation->value = $translation ? $translation : '';
+                    $newTranslation->foreign_key = $id;
+                    $newTranslation->save();
+                }
+                else {
+                    $newTranslation = new Translation;
+                    $newTranslation->table_name = 1;
+                    $newTranslation->column_name = $key;
+                    $newTranslation->locale = $request->code;
+                    $newTranslation->value = $translation ? $translation : '';
+                    $newTranslation->foreign_key = $id;
+                    $newTranslation->save();
+                }
+            }
             $language = Language::find($id);
             $oldCode = $language->code;
             if($oldCode != $request->code) {

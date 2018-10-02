@@ -3,7 +3,7 @@
         <div v-if="!loading && showOverview" class="card overview">
             <div class="card-section">
                 <div class="card-content">
-                    <h3 style="margin: 0px;">Alla frågor</h3>
+                    <h3 style="margin: 0px;">{{ translations.allQuestions ? translations.allQuestions : 'Alla frågor' }}</h3>
                     <div v-on:click="overview()"><feather-x class="close-overview"></feather-x></div>
                 </div>
             </div>
@@ -26,12 +26,17 @@
         </div>
         <div id="test" v-if="!done && !loading && !showOverview" class="row con">
             <div class="col-12">
-                <p class="meaning"><span class="block block-current"></span>Nuvarande fråga</p>
-                <p class="meaning"><span class="block block-answered"></span>Svarad</p>
-                <p class="meaning"><span class="block block-marked"></span>Markerad</p>
+                <p class="meaning"><span class="block block-current"></span>{{ translations.currentQuestion ? translations.currentQuestion : 'Nuvarande fråga' }}</p>
+                <p class="meaning"><span class="block block-answered"></span>{{ translations.answered ? translations.answered : 'Svarad' }}</p>
+                <p class="meaning"><span class="block block-marked"></span>{{ translations.marked ? translations.marked : 'Markerad' }}</p>
             </div>
             <div class="col-sm-6 col-6">
-                <h4 class="quiz-header">Fråga <b>{{ questionIndex + 1 }}</b> av <b>{{ questions.length }}</b></h4>
+                <h4 class="quiz-header">
+                    {{ translations.question ? translations.question : 'Fråga' }}
+                    <b>{{ questionIndex + 1 }}</b>
+                    {{ translations.of ? translations.of : 'av' }}
+                    <b>{{ questions.length }}</b>
+                </h4>
             </div>
             <div v-if="displayTime" class="col-sm-6 col-6 text-right">
                 <h4 class="quiz-header">{{ displayTime }} <feather-clock class="time-icon"></feather-clock></h4>
@@ -48,7 +53,7 @@
                 </div>
             </div>
             <div class="col-lg-6 col-md-6 col-sm-6 col-6">
-                <button :disabled="loading" v-on:click="overview()" class="btn btn-alt">Översikt
+                <button :disabled="loading" v-on:click="overview()" class="btn btn-alt">{{ translations.overview ? translations.overview : 'Översikt' }}
                     <div v-show="loading" class="loading"><i class="icon" data-feather="loader"></i></div>
                 </button>
                 <br><br>
@@ -57,7 +62,8 @@
                 <div class="mark" :class="{marked: marks[questionIndex]}">
                     <input class="mark-checkbok" :disabled="markLoading" v-model="marks[questionIndex]" id="mark" :value="marks[questionIndex]" type="checkbox">
                     <label for="mark">
-                        {{ marks[questionIndex] ? 'Markerad' : 'Markera fråga' }} 
+                        <span v-if="marks[questionIndex]">{{ translations.marked ? translations.marked : 'Markerad' }}</span>
+                        <span v-else>{{ translations.markquestion ? translations.markquestion : 'Markera fråga' }}</span>
                         <feather-flag class="flag-icon"></feather-flag>
                         <div v-if="markLoading" class="question-loading"></div>
                     </label>
@@ -105,7 +111,7 @@
                     </div>
                     <div class="col-12">
                         <br>
-                        <button :disabled="loading" v-on:click="endTestConfirm()" class="btn btn-gradient">Slutför test
+                        <button :disabled="loading" v-on:click="endTestConfirm()" class="btn btn-gradient">{{ translations.endTest ? translations.endTest : 'Slutför test' }}
                             <div v-show="loading" class="loading"><i class="icon" data-feather="loader"></i></div>
                         </button>
                     </div>
@@ -117,10 +123,10 @@
                 <div class="card">
                     <div class="card-content">
                         <h1>{{ message }}</h1>
-                        <p>Alla dina resultat kan du hitta under sidan resultat</p>
-                        <a :href="'/resultat/' + quiz.resultId" class="btn btn-gradient">VISA RESULTAT</a>
+                        <p>{{ translations.testDoneMessage ? translations.testDoneMessage : 'Alla dina resultat kan du hitta under sidan resultat' }}</p>
+                        <a :href="'/resultat/' + quiz.resultId" class="btn btn-gradient">{{ translations.showResult ? translations.showResult : 'VISA RESULTAT' }}</a>
                         <br><br>
-                        <a href="/teoritester" class="btn btn-alt">TILLBAKS TILL TEORITESTER</a>
+                        <a href="/teoritester" class="btn btn-alt">{{ translations.backToQuizzes ? translations.backToQuizzes : 'TILLBAKS TILL TEORITESTER' }}</a>
                     </div>
                 </div>
             </div>
@@ -129,20 +135,25 @@
            <div class="modal-dialog modal-dialog-centered" role="document">
               <div class="modal-content">
                  <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">Slutför teoritest</h5>
+                    <h5 class="modal-title" id="exampleModalLongTitle">{{ translations.endTest ? translations.endTest : 'Slutför test' }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                     </button>
                  </div>
                  <div class="modal-body">
-                    Är du säker på att du vill avsluta testet?
+                    {{ translations.sureEndTest ? translations.sureEndTest : 'Är du säker på att du vill avsluta testet?' }}
                     <div v-if="!loading">
-                        Du har svarat på <b>{{ answeredCount }}</b> av <b>{{ questions.length }}</b> frågor och markerat <b>{{ markCount }}</b>
+                        {{ translations.youHaveAnswered ? translations.youHaveAnswered : 'Du har svarat på' }}
+                        <b>{{ answeredCount }}</b>
+                         {{ translations.of ? translations.of : 'av' }}
+                         <b>{{ questions.length }}</b>
+                         {{ translations.questionsAndMarked ? translations.questionsAndMarked : 'frågor och markerat' }}
+                         <b>{{ markCount }}</b>
                     </div>
                  </div>
                  <div class="modal-footer">
-                    <button class="btn btn-default" data-dismiss="modal">Stäng</button>
-                    <a v-on:click="endTest()" data-dismiss="modal" class="btn btn-primary">Slutför test</a>
+                    <button class="btn btn-default" data-dismiss="modal">{{ translations.close ? translations.close : 'Stäng' }}</button>
+                    <a v-on:click="endTest(translations.testDone ? translations.testDone : 'Provet är klart')" data-dismiss="modal" class="btn btn-primary">{{ translations.endTest ? translations.endTest : 'Slutför test' }}</a>
                  </div>
               </div>
            </div>
@@ -151,6 +162,7 @@
 </template>
 
 <script>
+    import Lang from 'lang.js';
     import VueFeatherIcon from 'vue-feather-icon';
     Vue.use(VueFeatherIcon);
     import axios from 'axios';
@@ -265,6 +277,68 @@
                     if(this.quiz.time) {
                         this.countDown(this.quiz.time);
                     }
+
+                    const getArray = ['markquestion'];
+                    
+                    this.language.translations.map( t => {
+                        switch(t.column_name) {
+                            case 'markquestion':
+                                this.translations.markquestion = t.value;
+                                break;
+                            case 'currentQuestion':
+                                this.translations.currentQuestion = t.value;
+                                break;
+                            case 'answered':
+                                this.translations.answered = t.value;
+                                break;
+                            case 'marked':
+                                this.translations.marked = t.value;
+                                break;
+                            case 'overview':
+                                this.translations.overview = t.value;
+                                break;
+                            case 'endTest':
+                                this.translations.endTest = t.value;
+                                break;
+                            case 'allQuestions':
+                                this.translations.allQuestions = t.value;
+                                break;
+                            case 'close':
+                                this.translations.close = t.value;
+                                break;
+                            case 'sureEndTest':
+                                this.translations.sureEndTest = t.value;
+                                break;
+                            case 'timeEnded':
+                                this.translations.timeEnded = t.value;
+                                break;
+                            case 'testDone':
+                                this.translations.testDone = t.value;
+                                break;
+                            case 'testDoneMessage':
+                                this.translations.testDoneMessage = t.value;
+                                break;
+                            case 'showResult':
+                                this.translations.showResult = t.value;
+                                break;
+                            case 'backToQuizzes':
+                                this.translations.backToQuizzes = t.value;
+                                break;
+                            case 'question':
+                                this.translations.question = t.value;
+                                break;
+                            case 'of':
+                                this.translations.of = t.value;
+                                break;
+                            case 'youHaveAnswered':
+                                this.translations.youHaveAnswered = t.value;
+                                break;
+                            case 'questionsAndMarked':
+                                this.translations.questionsAndMarked = t.value;
+                                break;
+                        }
+                    })
+
                     this.loading = false;
                 })
                 .catch(function (error) {
@@ -313,7 +387,10 @@
                 if(this.questionIndex == 0) { return; }
                 this.questionIndex--;
             },
-            endTest() {
+            endTest(message = '') {
+                if(message) {
+                    this.message = message;
+                }
                 axios.post('/teoritester/done', {
                     resultId: this.quiz.resultId,
                     time: this.quiz.time
@@ -353,7 +430,7 @@
 
                     if(timer == 0) {
                         if(this.done) {return;}
-                        this.message = 'Tiden tog slut';
+                        this.message = this.translations.timeEnded ? this.translations.timeEnded : 'Tiden tog slut';
                         this.endTest();
                         return;
                     }
@@ -375,10 +452,11 @@
                 done: false,
                 slug: '',
                 questionIndex: 0,
-                message: 'Provet är klart',
+                message: '',
                 showOverview: false,
                 answers: [],
                 marks: [],
+                translations: {}
             }
         }
     }
@@ -387,9 +465,6 @@
 <style scoped lang="scss">
 
 @import "../../sass/variables";
-
-
-
 
 .btn-primary {
     color: $text4 !important;

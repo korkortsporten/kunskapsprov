@@ -12,11 +12,6 @@ use App\Answer;
 
 class QuizController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index()
     {
         return view('quiz.index');
@@ -43,7 +38,7 @@ class QuizController extends Controller
                 $quizzes = [];
             }
         } else {
-            $quizzes = Quiz::where('visible', 1)->with('questionCount')->get();
+            $quizzes = Quiz::where('visible', 1)->with(['questionCount', 'language.translations'])->get();
         }
         
         return response(['quizzes' => $quizzes, 'startedQuizzes' => $startedQuizzes], 200);
@@ -54,9 +49,15 @@ class QuizController extends Controller
         $resultId = $request->resultId;
         $slug = $request->slug;
 
+        // $language = Language::whereHas('quizzes', function($query) use ($slug) {
+        //     $query->where('slug', $slug);
+        // })->first();
+
         $language = Language::whereHas('quizzes', function($query) use ($slug) {
             $query->where('slug', $slug);
         })->first();
+
+        $language->load('translations');
 
         if(Auth::guest()) {
             $quiz = QuizResult::where('id', $resultId)->where('complete', 0)->where('user_id', null)->first();
@@ -76,27 +77,6 @@ class QuizController extends Controller
         }
         $quiz->load('answers','quiz.questions.options')->get();
         return response(['resume' => 1, 'result' => $quiz, 'language' => $language, 'quizResultId' => $resultId], 200);
-
-
-
-        // if($resultId) {
-        //     $quiz = QuizResult::where('id', $resultId)->where('complete', 0)->where('user_id', Auth::user()->id)->first();
-        //     if(!$quiz) {
-        //         return response('huh', 401);
-        //     }
-        //     $quiz->load('answers','quiz.questions.options')->get();
-        //     return response(['resume' => 1, 'result' => $quiz, 'language' => $language, 'quizResultId' => $resultId], 200);
-        // }
-
-        // $quiz = Quiz::where('slug', $slug)->with('questions.options')->first();
-
-        // $quizResult = new QuizResult;
-        // $quizResult->user_id = Auth::user()->id;
-        // $quizResult->quiz_id = $quiz->id;
-        // $quizResult->time = $quiz->time;
-        // $quizResult->save();
-
-        // return response(['quiz' => $quiz, 'language' => $language, 'quizResultId' => $quizResult->id], 200);
     }
 
     public function storeMark( Request $request )

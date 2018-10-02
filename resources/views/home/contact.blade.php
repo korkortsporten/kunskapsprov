@@ -19,19 +19,41 @@
 		{{ csrf_field() }}
 		<div class="col-sm-6 form-group">
 			<label for="name">Namn</label>
-			<input class="form-control {{ $errors->has('name') ? 'is-invalid' : '' }}" type="text" name="name" value="{{ old('name') }}" required="" >
+			<input
+				class="form-control {{ $errors->has('name') ? 'is-invalid' : '' }}"
+				type="text"
+				name="name"
+				value="{{ old('name') }}"
+				required="" >
 		</div>
 		<div class="col-sm-6 form-group">
 			<label for="email">E-postadress</label>
-			<input class="form-control {{ $errors->has('email') ? 'is-invalid' : '' }}" type="email" name="email" value="{{ old('email') }}" required="" >
+			<input
+				class="form-control {{ $errors->has('email') ? 'is-invalid' : '' }}"
+				type="email"
+				name="email"
+				value="{{ old('email') }}"
+				required="" >
 		</div>
 		<div class="col-sm-12 form-group">
 			<label for="subject">Ämne</label>
-			<input class="form-control {{ $errors->has('subject') ? 'is-invalid' : '' }}" type="text" name="subject" value="{{ old('subject') }}" required="" >
+			<input
+				class="form-control {{ $errors->has('subject') ? 'is-invalid' : '' }}"
+				type="text"
+				name="subject"
+				value="{{ old('subject') }}"
+				required="" >
 		</div>
 		<div class="col-sm-12 form-group">
 			<label for="message">Meddelande</label>
-			<textarea class="form-control {{ $errors->has('message') ? 'is-invalid' : '' }}" name="message" id="" cols="30" rows="10" required="" >{{ old('message') }}</textarea>
+			<textarea
+				class="form-control {{ $errors->has('message') ? 'is-invalid' : '' }}"
+				name="message"
+				cols="30"
+				rows="10"
+				required="">
+				{{ old('message') }}
+			</textarea>
 		</div>
 		<div class="col-sm-12 form-group">
 			<button class="btn btn-gradient">SKICKA</button>

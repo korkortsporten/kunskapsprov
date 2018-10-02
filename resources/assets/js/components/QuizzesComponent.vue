@@ -19,20 +19,6 @@
                     </div>
                 </div>
             </div>
-            <!-- <div class="col-12">
-                <h3>Välj språk</h3>
-                <hr>
-            </div>
-            <div class="col-lg-3 col-md-4 col-sm-6 col-6" v-for="(language, i) in languages">
-                <div v-on:click="selectLanguage(i)" class="language" v-bind:class="{ active: language.active }">
-                    <div class="image">
-                        <img :src="'/storage/' + language.image" :alt="language.language">
-                    </div>
-                </div>
-            </div>
-            <div v-if="!languages.length" class="col-sm-12">
-                <h4>Hittade inga teoritester</h4>
-            </div> -->
         </div>
         <div v-if="!loading" class="row">
             <div class="col-lg-12">
@@ -47,10 +33,10 @@
                             <p class="card-title"><b>{{ quiz.title }}</b></p>
                             <div class="row">
                                 <div class="col-6">
-                                    <p class="card-small-info">{{ quiz.question_count.count }} Frågor</p>
+                                    <p class="card-small-info">{{ quiz.question_count.count }} {{ quiz.translations.questions ? quiz.translations.questions : 'Frågor' }}</p>
                                 </div>
                                 <div class="col-6 text-right">
-                                    <p v-if="quiz.time" class="card-small-info">{{ (quiz.time / 60) }} Minuter</p>
+                                    <p v-if="quiz.time" class="card-small-info">{{ (quiz.time / 60) }} {{ quiz.translations.minutes ? quiz.translations.minutes : 'Minuter' }}</p>
                                 </div>
                             </div>
                         </div>
@@ -61,7 +47,7 @@
                 <h4>Hittade inga teoritester</h4>
             </div>
         </div>
-        <div class="modal fade" id="resumequiz" tabindex="-1" role="dialog" aria-labelledby="resumequiz" aria-hidden="true">
+        <div v-if="!loading" class="modal fade" id="resumequiz" tabindex="-1" role="dialog" aria-labelledby="resumequiz" aria-hidden="true">
            <div class="modal-dialog modal-dialog-centered" role="document">
               <div class="modal-content">
                  <div class="modal-header">
@@ -71,7 +57,7 @@
                     </button>
                  </div>
                  <div class="modal-body">
-                    Det finns redan ett påbörjatt <b>{{ resume.title }}</b> teoritest. Vill du öppna det teoritest eller starta ett nytt? <br>
+                    Det finns redan ett påbörjatt teoritest. Vill du öppna det teoritest eller starta ett nytt? <br>
                     <b>Obs</b> startar du ett nytt teoritest kommer det pågående testet tas bort.
                  </div>
                  <div class="modal-footer">
@@ -121,43 +107,55 @@
             getQuizzes() {
                 axios.get('/teoritester/get')
                 .then( (response) => {
-                    console.log(response);
                     if(!response.data.quizzes.length) {
                         this.loading = false;
                         this.quizzes = [];
                         return;
                     };
                     this.startedQuizzes = response.data.startedQuizzes;
-                    //this.languages = response.data.languages;
                     this.quizzes = response.data.quizzes;
-                    //this.setActive(0);
                     this.loading = false;
+
+                    this.quizzes.map(q => {
+                        q.translations = {};
+                        q.language.translations.map( t => {
+                            switch(t.column_name) {
+                                case 'close':
+                                    q.translations.close = t.value;
+                                    break;
+                                case 'resumeTest':
+                                    q.translations.resumeTest = t.value;
+                                    break;
+                                case 'newTest':
+                                    q.translations.newTest = t.value;
+                                    break;
+                                case 'resumeTestMessage':
+                                    q.translations.resumeTestMessage = t.value;
+                                    break;
+                                case 'questions':
+                                    q.translations.questions = t.value;
+                                    break;
+                                case 'minutes':
+                                    q.translations.minutes = t.value;
+                                    break;
+                            }
+                        });
+                    });
+                    
+                    try {
+                        this.quizzes.map( q => {
+                            delete q.language;
+                        });
+                    } catch(e) {
+                        console.log(e);
+                    }
+
                 })
                 .catch( (error) => {
                     console.log(error);
                     this.loading = false;
                 });
             },
-            // setActive(index) {
-            //     for(let i = 0; i < this.languages.length; i++) {
-            //         if(this.languages[i].active === undefined) {
-            //             Vue.set(this.languages[i], 'active', false);
-            //         }
-            //         this.languages[i].active = false;
-            //     }
-            //     this.languages[index].active = true;
-            // },
-            // selectLanguage(index) {
-            //     this.setActive(index);
-            //     window.location.hash = '';
-            //     window.location.hash = '#teoritester';
-            // },
-            // selectedLanguage() {
-            //     return this.languages.filter( language => language.active)[0].language;
-            // },
-            // showQuizzes() {
-            //     return this.languages.filter( language => language.active)[0].quizzes;
-            // },
         },
         data() {
             return {

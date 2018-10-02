@@ -14,13 +14,16 @@
         "bootstrap": "^4.0.0",
         "cross-env": "^5.1",
         "jquery": "^3.2",
-        "laravel-mix": "^2.0",
+        "laravel-mix": "^2.1.14",
         "lodash": "^4.17.4",
+        "node-sass": "^4.9.3",
         "popper.js": "^1.12",
-        "vue": "^2.5.7"
+        "sass-loader": "^7.1.0",
+        "vue": "^2.5.17"
     },
     "dependencies": {
         "feather-icons": "^4.7.3",
+        "lang.js": "^1.1.12",
         "vue-feather-icon": "^1.2.0"
     }
 }
