@@ -33,7 +33,7 @@ class QuizController extends Controller
         if(Auth::user()->language) {
             $language = Language::where('code', Auth::user()->language)->first();
             if($language->quizzes->count()) {
-                $quizzes = Quiz::where('language_id', $language->id)->where('visible', 1)->with('questionCount')->get();
+                $quizzes = Quiz::where('language_id', $language->id)->where('visible', 1)->with('questionCount', 'language.translations')->get();
             } else {
                 $quizzes = [];
             }
