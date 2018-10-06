@@ -15,10 +15,10 @@
 					<p class="card-title"><b>{{ $quiz->title }}</b></p>
 					<div class="row">
 						<div class="col-6">
-							<p class="card-small-info">{{ $quiz->questionCount->count }} Frågor</p>
+							<p class="card-small-info">{{ $quiz->questionCount->count }} {{ $quiz->language->getString('questions', 'Frågor') }}</p>
 						</div>
 						<div class="col-6 text-right">
-							<p class="card-small-info">{{ ($quiz->time / 60) }} Minuter</p>
+							<p class="card-small-info">{{ ($quiz->time / 60) }} {{ $quiz->language->getString('minutes', 'Minuter') }}</p>
 						</div>
 					</div>
 				</div>
