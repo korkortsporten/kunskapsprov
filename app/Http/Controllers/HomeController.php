@@ -37,7 +37,7 @@ class HomeController extends Controller
     {
         $languageId = request()->get('language');
         $plans = Plan::where('language_id', $languageId)->get();
-        $languages = Language::all();
+        $languages = Language::where('active', 1)->get();
         return view('home.buy')->withPlans($plans)->withLanguages($languages);
     }
 

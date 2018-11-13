@@ -8,7 +8,9 @@
 
 <div class="row">
 	<div class="col-lg-12">
-		{!! setting('kontakt.content') !!}
+		<div class="tinymce">
+			{!! setting('kontakt.content') !!}
+		</div>
 		<br>
 	</div>
 </div>

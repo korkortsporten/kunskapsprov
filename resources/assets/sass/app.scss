@@ -47,6 +47,30 @@ hr {
 	}
 }
 
+.tinymce {
+	overflow-x: auto;
+
+	* {
+		max-width: 100%;
+	}
+}
+
+.no-m {
+	margin: 0px;
+
+	* {
+		margin: 0px;
+	}
+}
+
+.disable-drag {
+	-webkit-user-drag: none;
+	-khtml-user-drag: none;
+	-moz-user-drag: none;
+	-o-user-drag: none;
+	user-drag: none;
+}
+
 body {
 	font-family: 'Roboto', sans-serif !important;
 	background: #FFF;
@@ -316,6 +340,7 @@ a:hover {
 	border: none;
 	margin-bottom: 30px;
 	border: 2px solid $gray1;
+	overflow: hidden;
 	//background: $gray2;
 
 	.card-section {
@@ -324,6 +349,12 @@ a:hover {
 		&:last-child {
 			border: none;
 		}
+	}
+
+	.card-header {
+		background: #F3F6F8;
+		border-bottom: 1px solid #DEDEDE;
+		padding: 15px 20px;
 	}
 
 	.card-open-trigger {
@@ -336,6 +367,7 @@ a:hover {
 	}
 
 	.card-content {
+		position: relative;
 		padding: 20px;
 	}
 

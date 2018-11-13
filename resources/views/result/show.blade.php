@@ -77,7 +77,7 @@
 							<div class="row">
 								<div class="col-lg-4">
 									<div class="card card-slim image">
-										<img src="/storage/questions/{{ $question->image ? $question->image : $result->quiz->image }}" alt="">
+										<img oncontextmenu="event.preventDefault()" src="/storage/questions/{{ $question->image ? $question->image : $result->quiz->image }}" alt="">
 									</div>
 								</div>
 								<div class="col-lg-8">
@@ -96,7 +96,7 @@
 										@endforeach
 									</div>
 									<h4><b>{{ $language->getString('explanation', 'Förklaring') }}</b></h4>
-									<div id="unselectable" class="explanation" unselectable="on">
+									<div id="unselectable" class="tinymce explanation" unselectable="on">
 										{!! $question->message !!}
 									</div>
 								</div>

@@ -1,34 +1,17 @@
 <template>
-    <div>
-        <div v-if="!loading && showOverview" class="card overview">
-            <div class="card-section">
-                <div class="card-content">
-                    <h3 style="margin: 0px;">{{ translations.allQuestions ? translations.allQuestions : 'Alla frågor' }}</h3>
-                    <div v-on:click="overview()"><feather-x class="close-overview"></feather-x></div>
-                </div>
-            </div>
-            <div v-for="(question, i) in questions">
-                <div class="card-section">
-                    <div v-on:click="goToQuestion(i)" class="card-content goto" :class="{'question-done' : answers[i], 'question-marked' : marks[i]}">
-                        <div class="goto-question">
-                            <img class="d-none d-sm-block" :src="'/storage/questions/'+(question.image ? question.image : quiz.image)" alt="">
-                            <h4 style="margin-top: 10px;">{{ question.question }}</h4>
-                        </div>
-                        <div class="goto-status">
-                            <feather-check v-if="answers[i]" class="status-icon done"></feather-check>
-                            <feather-minus v-if="!answers[i]" class="status-icon"></feather-minus>
-                            <feather-flag v-if="marks[i]" class="status-icon status-flagged"></feather-flag>
-                            <feather-flag v-if="!marks[i]" class="status-icon"></feather-flag>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="notranslate">
+        <overview
+            v-if="!loading && showOverview"
+            :quiz="quiz"
+            :translations="translations"
+            :questions="questions"
+            :answers="answers"
+            :marks="marks"
+            v-on:toggle-overview="overview"
+            @go-to-question="goToQuestion" />
         <div id="test" v-if="!done && !loading && !showOverview" class="row con">
             <div class="col-12">
-                <p class="meaning"><span class="block block-current"></span>{{ translations.currentQuestion ? translations.currentQuestion : 'Nuvarande fråga' }}</p>
-                <p class="meaning"><span class="block block-answered"></span>{{ translations.answered ? translations.answered : 'Svarad' }}</p>
-                <p class="meaning"><span class="block block-marked"></span>{{ translations.marked ? translations.marked : 'Markerad' }}</p>
+                <meanings translations="translations" />
             </div>
             <div class="col-sm-6 col-6">
                 <h4 class="quiz-header">
@@ -42,15 +25,12 @@
                 <h4 class="quiz-header">{{ displayTime }} <feather-clock class="time-icon"></feather-clock></h4>
             </div>
             <div class="col-sm-12">
-                <div class="progress">
-                    <div v-for="(question, i) in questions"
-                         :style="{ width: progress() + '%' }"
-                         :class="{'bar-done': answers[i], 'bar-warning': marks[i]}"
-                         v-on:click="goToQuestion(i)"
-                         class="bar">
-                        <feather-arrow-up v-if="i === questionIndex" class="bar-current" stroke-width="4"></feather-arrow-up>
-                    </div>
-                </div>
+                <progress-bar
+                    :questions="questions"
+                    :answers="answers"
+                    :marks="marks"
+                    :question-index="questionIndex"
+                    @go-to-question="goToQuestion" />
             </div>
             <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                 <button :disabled="loading" v-on:click="overview()" class="btn btn-alt">{{ translations.overview ? translations.overview : 'Översikt' }}
@@ -73,10 +53,10 @@
             
             <div class="col-lg-6">
                 <div class="card card-slim image">
-                    <img :src="'/storage/questions/'+(questions[questionIndex].image ? questions[questionIndex].image : quiz.image)" v-on:click="bigImage = 1" alt="" unselectable="on">
+                    <img v-on:contextmenu="disableRightClick($event)" class="disable-drag" :src="'/storage/questions/'+(questions[questionIndex].image ? questions[questionIndex].image : quiz.image)" v-on:click="bigImage = 1" alt="" unselectable="on">
                     <div v-if="bigImage" v-on:click="bigImage = 0" class="image-big">
                         <feather-x class="x" stroke-width="2"></feather-x>
-                        <img :src="'/storage/questions/'+(questions[questionIndex].image ? questions[questionIndex].image : quiz.image)" alt="" unselectable="on">
+                        <img v-on:contextmenu="disableRightClick($event)" class="disable-drag" :src="'/storage/questions/'+(questions[questionIndex].image ? questions[questionIndex].image : quiz.image)" alt="" unselectable="on">
                     </div>
                 </div>
             </div>
@@ -163,15 +143,24 @@
 
 <script>
     import Lang from 'lang.js';
-    import VueFeatherIcon from 'vue-feather-icon';
-    Vue.use(VueFeatherIcon);
     import axios from 'axios';
+    import Meanings from './Meanings';
+    import Overview from './Overview';
+    import ProgressBar from './ProgressBar';
+    
     export default {
+        components: {
+            Meanings,
+            Overview,
+            ProgressBar,
+        },
+
         mounted() {
             this.slug = window.location.pathname.split('/')[2];
             this.resultId = window.location.pathname.split('/')[3];
             this.startQuiz();
         },
+
         watch: {
             answers(answer) {
                 this.saveQuestion(answer[this.questionIndex], this.questions[this.questionIndex].id, this.questionIndex);
@@ -180,6 +169,7 @@
                 this.saveMark(mark[this.questionIndex], this.questions[this.questionIndex].id, this.questionIndex);
             }
         },
+
         computed: {
             currentBar() {
                 if(this.questions[this.questionIndex] === this.answers[this.questionIndex]) {
@@ -202,11 +192,10 @@
         },
         methods: {
             endTestConfirm() {
-                console.log(this.marks);
                 $('#quit').modal('show');
             },
-            progress() {
-                return Math.round( (100 / this.questions.length) * 100 );//Math.round( (this.currentQuestion / this.quiz.questionCount) * 100 );
+            disableRightClick(event) {
+                event.preventDefault();
             },
             overview() {
                 if(this.showOverview) {
@@ -221,7 +210,6 @@
                     resultId: this.resultId
                 })
                 .then( (response) => {
-                    console.log(response);
                     let quiz;
                     let answers = [];
                     if(response.data.resume) {
@@ -240,7 +228,6 @@
                         time: response.data.result.time,
                     };
                     this.quiz = tempQuiz;
-                    console.log(this.quiz);
 
                     for(let i = 0; i < quiz.questions.length; i++) {
                         let question = {
@@ -464,28 +451,10 @@
 
 <style scoped lang="scss">
 
-@import "../../sass/variables";
+@import "../../../sass/variables";
 
 .btn-primary {
     color: $text4 !important;
-}
-
-.block {
-    display: inline-block;
-    height: 14px;
-    width: 14px;
-    margin-right: 5px;
-    border: 1px solid $gray2;
-}
-
-.block-current {
-    background: $primary;
-}
-.block-answered {
-    background: $alt;
-}
-.block-marked {
-    background: $warning;
 }
 
 .mark {
@@ -549,19 +518,6 @@
     z-index: 5;
 }
 
-.card-content {
-    position: relative;
-}
-
-.close-overview {
-    position: absolute;
-    stroke: $danger;
-    top: 50%;
-    right: 20px;
-    transform: translateY(-50%);
-    cursor: pointer;
-}
-
 .question-done {
     background: rgba($alt, 0.2) !important;
 }
@@ -570,74 +526,8 @@
     background: rgba($warning, 0.2) !important;
 }
 
-.goto {
-    width: 100%;
-    border-bottom: 1px solid $gray2;
-    overflow: hidden;
-    cursor: pointer;
-
-    &:hover {
-        background: $gray2;
-        p {
-            color: $alt;    
-        }
-    }
-
-    .goto-question {
-        width: calc(100% - 45px);
-        float: left;
-
-        img {
-            height: 90px;
-            width: 120px;
-            float: left;
-            margin-right: 15px;
-        }
-    }
-
-    .goto-status {
-        width: 30px;
-        float: right;
-        height: 30px;
-        margin-left: 15px;
-        margin-top: 10px;
-        text-align: end;
-
-        .status-icon {
-            line-height: 30px !important;
-            height: 30px;
-            margin-bottom: 8px;
-            width: 30px;
-            padding: 2px;
-            vertical-align: middle;
-            border: 2px solid darken($gray2, 20);
-            border-radius: 50%;
-            color: darken($gray1, 20);
-            stroke: darken($gray1, 20);
-        }
-
-        .status-flagged {
-            border-color: $warning;
-            color: $warning;
-            stroke: $warning;
-        }
-
-        .done {
-            border-color: $alt;
-            color: $alt;
-            stroke: $alt;
-        }
-    }
-}
-
 .card-title {
     padding: 0px;
-}
-
-.overview {
-    background: rgba(255,255,255,0.98);
-    border: 2px solid $gray2;
-    z-index: 5;
 }
 
 .con {
@@ -685,53 +575,6 @@
     user-select: none;
 }
 
-.progress {
-    position: relative;
-    width: 100%;
-    height: 12px;
-    background: $gray2;
-    border-radius: 0 !important;
-    margin-bottom: 30px;
-    overflow: visible !important;
-
-    .bar {
-        position: relative;
-        background: $gray2;
-        height: 12px;
-        float: left;
-        border-radius: 0 !important;
-        border-right: 1px solid #FFF;
-        overflow: visible !important;
-        cursor: pointer;
-
-        &:last-child {
-            border: none;
-        }
-    }
-
-    .bar-done {
-        background: $alt;
-    }
-
-    .bar-current {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: -14px;
-        height: 12px;
-        width: 12px;
-        border-radius: 50%;
-        stroke: $primary;
-        color: $primary;
-    }
-
-    .bar-warning {
-        background: $warning;
-    }
-
-    margin-bottom: 20px;
-}
-
 .header {
     padding: 20px;
     background: #0076b8;
@@ -752,7 +595,4 @@
         cursor: zoom-in;
     }
 }
-
-
-
 </style>

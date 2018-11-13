@@ -6,6 +6,6 @@
 
 @section('content')
 
-<quiz></quiz>
+<quiz-screen></quiz-screen>
 
 @stop

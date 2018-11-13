@@ -129,7 +129,7 @@
                                                                 <input type="hidden" name="option_id" value="{{ $option->id }}">
                                                                 <div class="form-group col-lg-10 col-md-10 col-sm-10 col-xs-10">
                                                                     <label for="">Svarsalternativ</label>
-                                                                    <input required type="text" class="form-control option" name="option" placeholder="Fråga" value="{{ $option->option }}">
+                                                                    <input required type="text" class="form-control option" name="option" placeholder="Svarsalternativ" value="{{ $option->option }}">
                                                                 </div>
                                                                 <div class="form-group col-lg-2 col-md-2 col-sm-2 col-xs-2">
                                                                     <br>
@@ -460,7 +460,7 @@
                     <input type="hidden" name="option_id">
                     <div class="form-group col-lg-10 col-md-10 col-sm-10 col-xs-10">
                         <label for="">Svarsalternativ</label>
-                        <input id="asd" required type="text" class="form-control option" name="option" placeholder="Fråga" value="">
+                        <input id="asd" required type="text" class="form-control option" name="option" placeholder="Svarsalternativ" value="">
                     </div>
                     <div class="form-group col-lg-2 col-md-2 col-sm-2 col-xs-2">
                         <br>
@@ -659,6 +659,7 @@
                 slug: $('input[name="slug"]').val(),
                 time: $('input[name="time"]').val(),
                 language: parseInt($('select[name="language_id"]').val()),
+                level: parseInt($('select[name="level_id"]').val()) ? parseInt($('select[name="level_id"]').val()) : null,
                 questions: questions,
                 removeQuestions: removeQuestions,
                 removeOptions: removeOptions
@@ -678,8 +679,6 @@
                     $('.message-box').show();
                     clearInterval(submitInterval);
                 }
-
-                
             }, 100)
         });
 
@@ -706,94 +705,6 @@
                 newQuestions = [];
             });
         }
-
-        // ***** OLD ***** //
-        
-        // var type_slug = "{{ $dataType->slug }}";
-
-        // function prepareImageOld(element) {
-
-        //     var file = element.files[0];
-        //     var reader = new FileReader();
-        //     reader.readAsDataURL(file);
-        //     reader.onload = function(image) {
-        //         var fileExtension = file.name.split('.').pop();
-        //         var result = image.target.result;
-        //         imageArray.splice($(element).data('id'), 0, {result: result, extension: fileExtension});
-        //     };
-        // }
-
-        // function getInput(_callback) {
-
-        //     var quiz = {
-        //         type_slug: type_slug,
-        //         free: $('input[name="free"]').is(':checked'),
-        //         visible: $('input[name="visible"]').is(':checked'),
-        //         approved: $('input[name="approved"]').val(),
-        //         title: $('input[name="title"]').val(),
-        //         slug: $('input[name="slug"]').val(),
-        //         time: $('input[name="time"]').val(),
-        //         language: parseInt($('select[name="language_id"]').val()),
-        //         questions: []
-        //     }
-            
-        //     $('.question-con').each( function(i) {
-        //         var question = {};
-        //         var id = $(this).find('input[name="question_id"]').val();
-        //         expr = /new/;
-        //         if(id.match(expr)) {
-        //             question.id = undefined;
-        //         } else {
-        //             question.id = parseInt(id);
-        //         }
-        //         //question.id = parseInt($(this).find('input[name="question_id"]').val());
-        //         question.options = [];
-        //         question.question = $(this).find('.question').val();
-        //         question.message = $(this).find('.message').val();
-
-        //         // Add image if exists
-        //         if(imageArray[i]) {
-        //             question.image = imageArray[i].result;
-        //             question.imageExtension = imageArray[i].extension;
-        //         }
-
-        //         // Options
-        //         $(this).find('.option-con').each( function(j) {
-        //             var option = {};
-        //             option.id = parseInt($(this).find('input[name="option_id"]').val());
-        //             option.option = $(this).find('.option').val();
-        //             option.correct = $(this).find('.correct').is(':checked');
-        //             question.options.push(option);
-        //         });
-        //         quiz.questions.push(question);
-        //     });
-        //     _callback(quiz);
-        // }
-        
-        // $('.submit').click( function(e) {
-        //     e.preventDefault();
-
-        //     if($('input[name="_method"]')) {
-        //         var method = $('input[name="_method"]').val();
-        //     } else {
-        //         var method = 'POST';
-        //     }
-
-        //     getInput( function(data) {
-        //         $.ajax({
-        //             url: $('form.form-edit-add').attr('action'),
-        //             method: method,
-        //             data: data//getInput(),
-        //         }).done(function(response) {
-        //             console.log('sucess');
-        //             console.log(response);
-        //         }).fail( function(err) {
-        //             console.log('error');
-        //             console.log(err.status);
-        //             console.log(err);
-        //         });
-        //     });
-        // });
     </script>
     <script>
         var params = {}

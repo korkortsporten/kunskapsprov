@@ -2,18 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Http\Request;
-use App\Quiz;
-use App\Question;
-use App\Language;
-use App\QuizResult;
 use App\Answer;
+use App\Language;
+use App\Level;
+use App\Question;
+use App\Quiz;
+use App\QuizResult;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class QuizController extends Controller
 {
     public function index()
     {
+        // dd(Level::with(['quizzes' => function($query) {
+        //     $query->where('language_id', 1);
+        // }])->get());
+        // dd(Quiz::where('visible', 1)->get());
         return view('quiz.index');
     }
 
@@ -25,7 +30,6 @@ class QuizController extends Controller
             $startedQuizzes->load('quiz:id,title,slug');
         }
 
-        //$languages = Language::orderBy('updated_at', 'desc')->select('id', 'image', 'language')->with(['quizzes.questionCount'])->get();
         $languages = Language::orderBy('updated_at', 'desc')->select('id', 'image', 'language')->with(['quizzes' => function($query) {
             $query->where('visible', 1);
         }, 'quizzes.questionCount' ])->get();
@@ -33,25 +37,31 @@ class QuizController extends Controller
         if(Auth::user()->language) {
             $language = Language::where('code', Auth::user()->language)->first();
             if($language->quizzes->count()) {
-                $quizzes = Quiz::where('language_id', $language->id)->where('visible', 1)->with('questionCount', 'language.translations')->get();
+                $levels = Level::has('quizzes')->where('active', 1)->with(['quizzes' => function($query) use($language) {
+                    $query->where('language_id', $language->id);
+                    $query->with(['language.translations']);
+                    $query->withCount('questions');
+                }])->get();
+                $quizzes = Quiz::where('level_id', null)->where('language_id', $language->id)->where('visible', 1)->withCount('questions')->with('language.translations')->get();
             } else {
                 $quizzes = [];
             }
         } else {
-            $quizzes = Quiz::where('visible', 1)->with(['questionCount', 'language.translations'])->get();
+            $levels = Level::has('quizzes')->where('active', 1)->with(['quizzes' => function($query) {
+                $query->with(['language.translations']);
+                $query->withCount('questions');
+            }])->get();
+            
+            $quizzes = Quiz::where('visible', 1)->where('level_id', null)->withCount('questions')->with(['language.translations'])->get();
         }
         
-        return response(['quizzes' => $quizzes, 'startedQuizzes' => $startedQuizzes], 200);
+        return response(['quizzes' => $quizzes, 'startedQuizzes' => $startedQuizzes, 'levels' => $levels], 200);
     }
 
     public function start( Request $request )
     {
         $resultId = $request->resultId;
         $slug = $request->slug;
-
-        // $language = Language::whereHas('quizzes', function($query) use ($slug) {
-        //     $query->where('slug', $slug);
-        // })->first();
 
         $language = Language::whereHas('quizzes', function($query) use ($slug) {
             $query->where('slug', $slug);

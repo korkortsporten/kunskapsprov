@@ -283,6 +283,7 @@ class QuizController extends VoyagerBaseController
         try {
         $quiz = Quiz::find($id);
         $quiz->language_id = $request->language;
+        $quiz->level_id = $request->level;
         $quiz->free = $request->free === 'true'? true: false;
         $quiz->visible = $request->visible === 'true'? true: false;
         $quiz->approved = $request->approved;
@@ -360,14 +361,6 @@ class QuizController extends VoyagerBaseController
             }
         }
 
-        // file_put_contents('fileName', $request);
-        // try {
-        //     //return response($request->questions[69], 200);
-        //     Storage::disk('quizImages')->put(uniqid().'.'.$request->questions[69]['imageExtension'], file_get_contents($request->questions[69]['image']));
-        // } catch (\Exception $e) {
-        //     return response($e, 200);
-        // }
-        // return response($request, 200);
         } catch (\Exception $e) {
             return response($e, 500);
         }
@@ -481,6 +474,7 @@ class QuizController extends VoyagerBaseController
         try {
         $quiz = new Quiz;
         $quiz->language_id = $request->language;
+        $quiz->level_id = $request->level;
         $quiz->free = $request->free === 'true'? true: false;
         $quiz->visible = $request->visible === 'true'? true: false;
         $quiz->approved = $request->approved;

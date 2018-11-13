@@ -101,7 +101,7 @@
 
 <style lang="scss" scoped>
     
-    @import "../../sass/variables";
+    @import "../../../sass/variables";
 
     #card-errors {
         color: $danger;

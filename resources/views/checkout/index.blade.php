@@ -21,7 +21,7 @@
 						<h3>{{ $plan->expiration }} {{ $plan->days_text }}</h3>
 						<h4 class="price">{{ $plan->price }} Kr</h4>
 						<hr>
-						<div>{!! $plan->description !!}</div>
+						<div class="tinymce">{!! $plan->description !!}</div>
 					</div>
 				</div>
 				@if ($errors->has('plan_id'))
