@@ -15,10 +15,6 @@ class QuizController extends Controller
 {
     public function index()
     {
-        // dd(Level::with(['quizzes' => function($query) {
-        //     $query->where('language_id', 1);
-        // }])->get());
-        // dd(Quiz::where('visible', 1)->get());
         return view('quiz.index');
     }
 

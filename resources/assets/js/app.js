@@ -2,11 +2,13 @@ import Vue from 'vue';
 import axios from 'axios';
 import QuizScreen from './features/quiz/QuizScreen';
 import Quizzes from './features/quiz/Quizzes';
+import Level from './features/quiz/Level';
 import VueFeatherIcon from 'vue-feather-icon';
 
 Vue.use(VueFeatherIcon);
 Vue.component('quiz-screen', QuizScreen);
 Vue.component('quizzes', Quizzes);
+Vue.component('level', Level);
 Vue.component('payment', require('./features/checkout/PaymentComponent.vue'));
 
 const app = new Vue({
