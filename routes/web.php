@@ -72,3 +72,6 @@ Route::get('/villkor', 'HomeController@privacyPolicy')->name('legal');
 Route::post('/admin/teoritester/image/destroy', 'voyager\QuizController@destroyQuestionImage')->name('destroy.quiz.question.image');
 Route::post('/admin/teoritester/quiz/image/destroy', 'voyager\QuizController@destroyQuizImage')->name('destroy.quiz.image');
 Route::post('/admin/teoritester/quiz/validateslug', 'voyager\QuizController@validateSlug')->name('destroy.validate.slug');
+
+// Backup
+Route::get('/admin/backup', 'voyager\BackupController@backup')->name('backup');
