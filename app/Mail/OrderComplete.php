@@ -31,6 +31,6 @@ class OrderComplete extends Mailable
      */
     public function build()
     {
-        return $this->markdown('emails.orders.complete')->subject('Tack för ditt köp');
+        return $this->markdown('emails.orders.complete')->subject('Tack för ditt köp!');
     }
 }

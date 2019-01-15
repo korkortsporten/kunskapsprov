@@ -56,8 +56,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'test@xn--krkortsporten-imb.online'),
-        'name' => env('MAIL_FROM_NAME', 'Körkortsporten'),
+        'address' => env('MAIL_FROM_ADDRESS', 'info@teori.online'),
+        'name' => env('MAIL_FROM_NAME', 'teori.online'),
     ],
 
     /*
