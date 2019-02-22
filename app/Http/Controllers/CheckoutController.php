@@ -24,6 +24,15 @@ class CheckoutController extends Controller
     {
 
         // Validate form
+        $plan_option = $request->plan_option;
+        if($plan_option == 'account') {
+            $request->validate([
+                'email' => 'unique:users',
+            ], [
+                'email.unique' => 'E-postadressen används redan av en användare',
+            ]);
+        }
+
         $request->validate([
             'email' => 'required|email|confirmed|max:250',
             'stripeToken' => 'required',
@@ -51,7 +60,6 @@ class CheckoutController extends Controller
         \Stripe\Stripe::setApiKey(setting('site.stripe_secret_key'));
 
         $plan_id = $request->plan_id;
-        $plan_option = $request->plan_option;
         $email = $request->email;
         $accept = $request->accept;
         $token = $request->stripeToken;
@@ -80,11 +88,6 @@ class CheckoutController extends Controller
             $user = null;
             $code = null;
             if($plan_option == 'account') {
-                $request->validate([
-                    'email' => 'unique:users',
-                ], [
-                    'email.unique' => 'E-postadressen används redan av en användare',
-                ]);
                 $user = new User;
                 $user->email = $email;
                 $generatedPassword = $this->randomPassword(14);
