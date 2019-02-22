@@ -45,7 +45,7 @@ class CheckoutController extends Controller
             'email.email' => 'E-postadressen är inte godkänd',
             'email.confirmed' => 'E-postadresserna är inte samma',
             // Stripe token
-            'stripeToken.required' => 'Något gick fel. Testa ange kortinformationen igen',
+            'stripeToken.required' => 'Något gick fel. Testa igen om några minuter.',
             // Accept
             'accept.required' => 'Du måste acceptera användarvillkoren för att gå vidare',
             'accept.accepted' => 'Du måste acceptera användarvillkoren för att gå vidare',
