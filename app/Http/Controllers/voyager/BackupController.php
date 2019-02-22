@@ -12,15 +12,15 @@ class BackupController extends Controller
 {
     public function backup()
     {
-    	$backupPath = Storage::disk('local')->getAdapter()->getPathPrefix().'/K--rkortsporten';
+    	$backupPath = Storage::disk('local')->getAdapter()->getPathPrefix().'/backup';
 
     	// Delete all backups
     	$file = new Filesystem;
-		$file->cleanDirectory($backupPath);
+			$file->cleanDirectory($backupPath);
 
     	Artisan::call('backup:run');
     	$backups = scandir($backupPath, SCANDIR_SORT_DESCENDING);
-		$newest_backup = $backups[0];
-		return response()->download(storage_path("app/K--rkortsporten/{$newest_backup}"));
+			$newest_backup = $backups[0];
+			return response()->download(storage_path("app/backup/{$newest_backup}"));
     }
 }
