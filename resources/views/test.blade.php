@@ -64,6 +64,11 @@
 @section('javascript')
 <script>
 	console.log($('.questions'));
+	<video width="640" height="360" controls>
+  <source src="{{ asset('videos/ditt-klipp.mp4') }}" type="video/mp4">
+  Din webbläsare stödjer inte videouppspelning.
+</video>
+
 	$('#app').on('click', 'p', function() {
 		console.log('change');
 	});
